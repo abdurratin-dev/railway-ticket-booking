@@ -132,7 +132,7 @@ Track open questions here until decided. Move resolved items into the relevant s
 | D7 | Test framework choice (Jest/Vitest + Supertest) | Open | §7 |
 | D8 | Pagination style (offset vs cursor) | Open | §6 |
 | D9 | Booking atomicity approach (Mongo transactions vs conditional update) | Open | §6 |
-| D10 | Payment provider and flow (incl. sandbox) | Open | Out of scope until decided |
+| D10 | Payment provider: **SSLCOMMERZ** (sandbox for demo) | **Resolved** | Decided by stakeholder; flow in `docs/02-architecture/04-booking-payment-flow.md`. Open sub-questions: MVP vs post-MVP timing (Q-40), currency (Q-32) |
 | D11 | Product rules: seat classes, fare calculation, cancellation/refund policy | Open | Must not be invented |
 | D12 | Deployment target and CI/CD provider | Open | §8, §9 |
 | D13 | API documentation tool/location | Open | §8 |

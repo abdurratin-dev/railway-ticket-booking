@@ -50,7 +50,8 @@ Cross-referenced with AGENTS.md §11 (D-numbers) where the same decision appears
 | ID | Question | Blocks | Related | Status |
 |----|----------|--------|---------|--------|
 | Q-04 | Exact booking + payment state machine (states and legal transitions). | FR-013, BR-010, EC-003, EC-022, EC-030 | D4 | Open |
-| Q-05 | Future online payment provider(s) and sandbox plan; webhook contract. | FR-017/018, FF-001 | D10 | Open |
+| Q-05 | ~~Future online payment provider(s)~~ **RESOLVED: SSLCOMMERZ (sandbox)** — remaining: IPN/validation contract details, refund flow. | FR-017/018, FF-001 | D10 | **Resolved (provider)** |
+| Q-40 | Is SSLCOMMERZ integration in MVP or post-MVP (after simulated cash)? | SRS-7 §7.1 payment row | D10 | Open |
 | Q-06 | Seat hold duration and expiry mechanism (interval job vs lazy expiry). | FR-009/010, BR-004, EC-002 | D9 | Open |
 
 ### Ticketing & staff
