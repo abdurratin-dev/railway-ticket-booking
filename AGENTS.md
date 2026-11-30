@@ -44,7 +44,7 @@ Full-stack Railway Ticket Booking System.
 
 ## 4. Frontend / Backend Separation
 
-- Frontend (`app/` or `src/app` for Next.js) renders UI and calls the backend API. It never connects to MongoDB directly.
+- Frontend (`src/app` for Next.js) renders UI and calls the backend API. It never connects to MongoDB directly.
 - Backend (Express) owns routes, validation, business logic, and database access.
 - Communication is via HTTP JSON endpoints under `/api/...`.
 - Shared types (API contracts, DTOs) live in a shared location agreed in §11 and are imported by both sides — never duplicated by hand.
