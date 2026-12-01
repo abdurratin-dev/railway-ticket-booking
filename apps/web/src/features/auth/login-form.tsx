@@ -31,24 +31,26 @@ function safeNextTarget(raw: string | null): string {
 
 type FieldKey = 'email' | 'password';
 type Values = Record<FieldKey, string>;
+type Errors = Record<FieldKey, string | undefined>;
 
 export function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { user, signIn } = useSession();
+  const { user, signIn, signOut } = useSession();
   const hydrated = useHydrated();
 
   const [values, setValues] = useState<Values>({ email: '', password: '' });
-  const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
+  const [errors, setErrors] = useState<Errors>({ email: undefined, password: undefined });
   const [touched, setTouched] = useState<Partial<Record<FieldKey, boolean>>>({});
   const [visible, setVisible] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
 
-  const validate = (candidate: Values): Partial<Record<FieldKey, string>> => {
+  const validate = (candidate: Values): Errors => {
     const result = loginSchema.safeParse(candidate);
-    if (result.success) return {};
-    return fieldErrors(result.error.issues) as Partial<Record<FieldKey, string>>;
+    if (result.success) return { email: undefined, password: undefined };
+    const found = fieldErrors(result.error.issues);
+    return { email: found.email, password: found.password };
   };
 
   const showError = (field: FieldKey): string | undefined =>
@@ -96,15 +98,13 @@ export function LoginForm() {
         subtitle={`Signed in as ${user.email}.`}
         footer={
           <>
-            Not {user.name}?{' '}
+            Not you?{' '}
             <button
               type="button"
               className="font-semibold text-primary-600 hover:text-primary-700"
-              onClick={() => {
-                window.location.href = '/login';
-              }}
+              onClick={signOut}
             >
-              Use a different account
+              Sign out
             </button>
           </>
         }
@@ -115,6 +115,9 @@ export function LoginForm() {
       </AuthShell>
     );
   }
+
+  const emailError = showError('email');
+  const passwordError = showError('password');
 
   return (
     <AuthShell
@@ -150,7 +153,7 @@ export function LoginForm() {
             setTouched((prev) => ({ ...prev, email: true }));
             setErrors(validate(values));
           }}
-          {...(showError('email') !== undefined ? { error: showError('email') } : {})}
+          {...(emailError !== undefined ? { error: emailError } : {})}
         />
 
         <TextField
@@ -165,7 +168,7 @@ export function LoginForm() {
             setTouched((prev) => ({ ...prev, password: true }));
             setErrors(validate(values));
           }}
-          {...(showError('password') !== undefined ? { error: showError('password') } : {})}
+          {...(passwordError !== undefined ? { error: passwordError } : {})}
           trailing={
             <button
               type="button"
@@ -202,7 +205,7 @@ export function LoginForm() {
                 onClick={() => {
                   setValues({ email: account.email, password: account.password });
                   setTouched({ email: true, password: true });
-                  setErrors({});
+                  setErrors({ email: undefined, password: undefined });
                   setFormError(null);
                 }}
                 className={cn(
