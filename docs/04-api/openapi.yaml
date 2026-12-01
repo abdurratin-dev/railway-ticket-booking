@@ -1714,7 +1714,7 @@ components:
       type: object
       properties:
         coachCode: { type: string }
-        class: { type: [string, "null"] }
+        class: { type: [string, 'null'] }
         seats:
           type: array
           items: { type: string }
@@ -1733,7 +1733,7 @@ components:
         - $ref: '#/components/schemas/TrainSummary'
         - type: object
           properties:
-            trainType: { type: [string, "null"] }
+            trainType: { type: [string, 'null'] }
             coaches:
               type: array
               items:
@@ -1766,7 +1766,7 @@ components:
       required: [stationCode, departureTime]
       properties:
         stationCode: { type: string }
-        arrivalTime: { type: [string, "null"], pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+        arrivalTime: { type: [string, 'null'], pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
         departureTime: { type: string, pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
         dayOffset:
           type: integer
@@ -1826,7 +1826,7 @@ components:
             properties:
               class: { type: string }
               seatsAvailable: { type: integer }
-              fareFrom: { type: [number, "null"] }
+              fareFrom: { type: [number, 'null'] }
 
     Availability:
       type: object
@@ -1835,7 +1835,7 @@ components:
         date: { type: string, format: date }
         origin: { type: string }
         destination: { type: string }
-        holdExpiresInMinutes: { type: [integer, "null"], description: Pending Q-06 }
+        holdExpiresInMinutes: { type: [integer, 'null'], description: Pending Q-06 }
         coaches:
           type: array
           items:
@@ -1949,18 +1949,18 @@ components:
         fare:
           $ref: '#/components/schemas/Fare'
         payment:
-          type: [object, "null"]
+          type: [object, 'null']
           properties:
             method: { type: string, enum: [simulated_cash, sslcommerz] }
             status: { type: string, enum: [initiated, paid, failed, refunding, refunded] }
             amount: { type: number }
-        holdExpiresAt: { type: [string, "null"], format: date-time }
+        holdExpiresAt: { type: [string, 'null'], format: date-time }
         cancellation:
-          type: [object, "null"]
+          type: [object, 'null']
           properties:
             cancelledAt: { type: string, format: date-time }
-            reason: { type: [string, "null"] }
-            refundAmount: { type: [number, "null"] }
+            reason: { type: [string, 'null'] }
+            refundAmount: { type: [number, 'null'] }
         createdAt: { type: string, format: date-time }
         updatedAt: { type: string, format: date-time }
 
@@ -2006,12 +2006,12 @@ components:
       type: object
       properties:
         allowed: { type: boolean }
-        cutoffAt: { type: [string, "null"], format: date-time }
+        cutoffAt: { type: [string, 'null'], format: date-time }
         fee:
           $ref: '#/components/schemas/Fare'
         refundAmount:
           $ref: '#/components/schemas/Fare'
-        reason: { type: [string, "null"] }
+        reason: { type: [string, 'null'] }
 
     RefundSummary:
       type: object
@@ -2038,10 +2038,10 @@ components:
         status: { type: string, enum: [initiated, paid, failed, refunding, refunded] }
         amount: { type: number }
         currency: { type: string }
-        gatewayRef: { type: [string, "null"] }
-        failureReason: { type: [string, "null"] }
+        gatewayRef: { type: [string, 'null'] }
+        failureReason: { type: [string, 'null'] }
         createdAt: { type: string, format: date-time }
-        paidAt: { type: [string, "null"], format: date-time }
+        paidAt: { type: [string, 'null'], format: date-time }
 
     InitiatePaymentResponse:
       type: object
@@ -2049,7 +2049,7 @@ components:
         pnr: { type: string }
         paymentId: { type: string }
         redirectUrl: { type: string, description: SSLCOMMERZ hosted checkout URL }
-        expiresAt: { type: [string, "null"], format: date-time }
+        expiresAt: { type: [string, 'null'], format: date-time }
 
     IpnPayload:
       type: object
@@ -2091,17 +2091,17 @@ components:
         verdict:
           type: string
           enum: [VALID, INVALID, CANCELLED, NOT_CONFIRMED, TRIP_MISMATCH]
-        pnr: { type: [string, "null"] }
+        pnr: { type: [string, 'null'] }
         checkedAt: { type: string, format: date-time }
         trip:
-          type: [object, "null"]
+          type: [object, 'null']
           properties:
             trainNumber: { type: string }
             date: { type: string, format: date }
             origin: { type: string }
             destination: { type: string }
         passengers:
-          type: [array, "null"]
+          type: [array, 'null']
           items:
             type: object
             properties:

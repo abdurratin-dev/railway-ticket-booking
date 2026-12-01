@@ -51,13 +51,13 @@ flowchart LR
 
 ## 3.4 Route protection map (initial; finalize with Q-02)
 
-| Route group | Required role | Notes |
-|-------------|---------------|-------|
-| `/auth/*`, public search, train schedule view | none | Search rate-limited |
-| `/bookings` create/pay/cancel, `/account/*` | `customer` (or guest — Q-03) | Ownership check in service (BR-023) |
-| `/tickets/validate` (lookup + verdict) | `staff` or `admin` | Also accepts unauthenticated? **No** — Q-02 pending |
-| `/admin/*` | `admin` | Train/schedule/user/booking management |
-| Payment IPN/callback endpoints | none (public) | Authenticated by **gateway signature/validation** instead — ARC-4 |
+| Route group                                   | Required role                | Notes                                                             |
+| --------------------------------------------- | ---------------------------- | ----------------------------------------------------------------- |
+| `/auth/*`, public search, train schedule view | none                         | Search rate-limited                                               |
+| `/bookings` create/pay/cancel, `/account/*`   | `customer` (or guest — Q-03) | Ownership check in service (BR-023)                               |
+| `/tickets/validate` (lookup + verdict)        | `staff` or `admin`           | Also accepts unauthenticated? **No** — Q-02 pending               |
+| `/admin/*`                                    | `admin`                      | Train/schedule/user/booking management                            |
+| Payment IPN/callback endpoints                | none (public)                | Authenticated by **gateway signature/validation** instead — ARC-4 |
 
 ## 3.5 Token lifecycle
 

@@ -18,6 +18,7 @@ Serves US-020…US-026, FR-029–FR-034. Admin role only (Q-02). Desktop-first (
 │ ▸ Seed data│                                                          │
 └────────────┴─────────────────────────────────────────────────────────┘
 ```
+
 - Sidebar 240px, collapsible to icon rail (1024–1279px), drawer on mobile.
 - Nav items gated by role; active item primary-100 bg + primary-700 text.
 - Non-admin hitting `/admin/*` → full-page 403 (AC-026), not a broken shell.
@@ -46,6 +47,7 @@ Serves US-020…US-026, FR-029–FR-034. Admin role only (Q-02). Desktop-first (
 │ …                                                                     │
 │ Showing 1–20 of 84                              ‹ 1 2 3 … 5 ›        │
 ```
+
 - Delete blocked (BR-026/Q-34): 🗑 → modal "Train has 12 future bookings — block or disable instead?" (409 surfaced as explanation, not raw error).
 
 ### Train form (add/edit) — `/admin/trains/new`
@@ -62,6 +64,7 @@ Serves US-020…US-026, FR-029–FR-034. Admin role only (Q-02). Desktop-first (
 │ ──────────────────────────────────────────────────────                │
 │ [Cancel]                              [Save train]  ← sticky save bar │
 ```
+
 Unsaved-changes indicator in header; 409 duplicate → inline error on Number field.
 
 ## 4.4 Schedules — `/admin/schedules` (US-021)
@@ -93,6 +96,7 @@ Unsaved-changes indicator in header; 409 duplicate → inline error on Number fi
 ```
 
 ### Booking detail — `/admin/bookings/:pnr`
+
 Full Booking object (API-4 schema): trip, seats, passengers, payment timeline, audit timestamps.
 Actions: **Cancel booking** (danger modal, reason required — admin variant body per API-7) · refund (⏳Q-41) · reprint ticket.
 Ownership: admin bypasses AC-024 restriction by design (role gate).

@@ -24,6 +24,7 @@ Legend: `[ ]` interactive · `▼` dropdown · `…` truncated content
 │  ① Search  ② Pick seats  ③ Pay (demo)  ④ Show QR at board       │
 └────────────────────────────────────────────────────────────────┘
 ```
+
 Mobile: hero headline 24px; SearchBar fields stack (From, swap-button, To, Date full-width); CTA full-width 48px.
 
 ## 3.2 Search results — `/search` (US-002, AC-002/003)
@@ -46,6 +47,7 @@ Mobile: hero headline 24px; SearchBar fields stack (From, swap-button, To, Date 
 │                        └──────────────────────────────────────┘  │
 └────────────────────────────────────────────────────────────────┘
 ```
+
 - **Empty (AC-002):** illustration + "No trains on this route for that date." + [Change date] [Change route] → §07.
 - **Past date (AC-003):** inline field error before any request.
 - Sorting: "Sort: Departure ▼" above list (Q-10 confirms set).
@@ -82,6 +84,7 @@ Mobile: hero headline 24px; SearchBar fields stack (From, swap-button, To, Date 
 │ └─────────────────────────────┘  │        [Continue ▸]        │ │
 └────────────────────────────────────────────────────────────────┘
 ```
+
 - Seat buttons: 44×44, `aria-label="Seat 12, coach A, available"`; held/booked `aria-disabled` (AC-006).
 - Race lost (AC-008): toast "A-12 was just taken." + seat reverts + availability refresh.
 - Count-only fallback if Q-12 decides against map: class rows + steppers, same sidebar.
@@ -101,6 +104,7 @@ Mobile: hero headline 24px; SearchBar fields stack (From, swap-button, To, Date 
 │ └────────────────────────────────────────────────────────────┘ │
 │ ← Back                    Fare: ৳1,300      [Continue ▸]       │
 ```
+
 Mobile: cards stack; Continue in sticky bottom bar with fare.
 
 ## 3.6 Payment — step 3/4 (US-007/008, FR-015, Q-40)
@@ -124,6 +128,7 @@ Mobile: cards stack; Continue in sticky bottom bar with fare.
 │ ← Back    [Confirm & pay ৳1,300 ▸]      (loading → spinner)    │
 └────────────────────────────────────────────────────────────────┘
 ```
+
 - **SSLCOMMERZ path:** confirm → full-page redirect notice "Redirecting to secure payment…" → gateway → return → result page polls payment (API-5) → ticket.
 - **Result page states:** success → auto-redirect ticket · pending → "Confirming payment…" spinner + refresh · failed → retry + "Try another method".
 
@@ -148,6 +153,7 @@ Mobile: cards stack; Continue in sticky bottom bar with fare.
 │  ← My bookings                                                  │
 └────────────────────────────────────────────────────────────────┘
 ```
+
 Print stylesheet: A6-ish card, grayscale-safe (status = icon+text), QR ≥ 3cm, no header/footer/nav.
 
 ## 3.8 My bookings — `/account/my-bookings` (US-010, Q-03)
@@ -176,6 +182,7 @@ Print stylesheet: A6-ish card, grayscale-safe (status = icon+text), QR ≥ 3cm, 
 │                      [Keep booking]  [Cancel & refund (danger)] │
 └────────────────────────────────────────────────────────────────┘
 ```
+
 - Blocked (AC-023): estimate shows `allowed: false` + reason; primary cancel button disabled with explanation (US-012).
 - Success: modal closes → detail page shows `cancelled` pill + refund summary toast.
 
@@ -194,8 +201,9 @@ Print stylesheet: A6-ish card, grayscale-safe (status = icon+text), QR ≥ 3cm, 
 │  └──────────────────────────────────────┘   │
 └──────────────────────────────────────────────┘
 ```
+
 - 401 error → inline "Email or password is incorrect." (uniform — no enumeration).
-- **Q-03 pending:** if guest booking approved, booking flow starts unauthenticated and auth prompt appears *after* seat selection with resume ("Sign in to finish — your seats are held 09:42"). Do not build until decided.
+- **Q-03 pending:** if guest booking approved, booking flow starts unauthenticated and auth prompt appears _after_ seat selection with resume ("Sign in to finish — your seats are held 09:42"). Do not build until decided.
 
 ## 3.11 Booking flow map (reference)
 
@@ -215,4 +223,5 @@ flowchart LR
     K --> G
     D -.->|hold expiry| B
 ```
+
 Each arrow = back-navigation preserves state (forms keep values; seat hold re-checked).

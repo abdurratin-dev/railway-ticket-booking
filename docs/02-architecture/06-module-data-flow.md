@@ -4,16 +4,16 @@ End-to-end flows per use case: which modules participate, what data moves, where
 
 ## 6.1 Data ownership (single source of truth)
 
-| Data | Owning module | Readers |
-|------|---------------|---------|
-| Users, roles | `users`/`auth` | admin, auth |
-| Trains, seat maps | `trains` | search, seats, admin |
-| Schedules (runs/stops) | `schedules` | search, tickets, admin |
-| Seat availability / holds | `seats` | search (read), bookings (via seats API) |
-| Bookings + passengers + PNR | `bookings` | tickets, cancellations, admin |
-| Payments | `payments` | bookings (state updates), admin |
-| QR validation verdicts / inspections | `tickets` | staff UI |
-| Refunds (post-MVP) | `payments` | cancellations, admin |
+| Data                                 | Owning module  | Readers                                 |
+| ------------------------------------ | -------------- | --------------------------------------- |
+| Users, roles                         | `users`/`auth` | admin, auth                             |
+| Trains, seat maps                    | `trains`       | search, seats, admin                    |
+| Schedules (runs/stops)               | `schedules`    | search, tickets, admin                  |
+| Seat availability / holds            | `seats`        | search (read), bookings (via seats API) |
+| Bookings + passengers + PNR          | `bookings`     | tickets, cancellations, admin           |
+| Payments                             | `payments`     | bookings (state updates), admin         |
+| QR validation verdicts / inspections | `tickets`      | staff UI                                |
+| Refunds (post-MVP)                   | `payments`     | cancellations, admin                    |
 
 **Rule:** modules never write another module's collections directly — they call the owning module's service (or, at minimum, share one repository only inside the same bounded context). This keeps extraction possible later (ARC-8).
 
@@ -104,10 +104,10 @@ flowchart LR
 
 ## 6.8 Background flows (in-process workers)
 
-| Job | Trigger | Action | Pending |
-|-----|---------|--------|---------|
-| Hold expiry sweep | interval (e.g., 30–60s) | `pending` bookings past `expiresAt` → `expired`; release seats | Q-06 (duration), Q-23 (mechanism) |
-| Payment reconciliation | interval | Compare `confirming` payments with gateway status (validation API) for missed IPNs | Q-04 states, Q-41 |
-| (Future) ticket delivery | on confirm | email/SMS send | Q-08 |
+| Job                      | Trigger                 | Action                                                                             | Pending                           |
+| ------------------------ | ----------------------- | ---------------------------------------------------------------------------------- | --------------------------------- |
+| Hold expiry sweep        | interval (e.g., 30–60s) | `pending` bookings past `expiresAt` → `expired`; release seats                     | Q-06 (duration), Q-23 (mechanism) |
+| Payment reconciliation   | interval                | Compare `confirming` payments with gateway status (validation API) for missed IPNs | Q-04 states, Q-41                 |
+| (Future) ticket delivery | on confirm              | email/SMS send                                                                     | Q-08                              |
 
 Workers share the service layer (not raw DB writes) and are safe to run once per API replica **only after** job leader-election/interval decision — currently acceptable as idempotent sweeps (ARC-8 risk R-6).

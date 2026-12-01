@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Environment (keep .env.example committed — see AGENTS.md §9)
+.env
+.env.*
+!.env.example
+
+# Build outputs
+dist/
+build/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Test / tooling coverage
+coverage/
+
+# Logs & caches
+*.log
+npm-debug.log*
+.eslintcache
+.turbo/
+
+# Editors (AGENTS.md §9: no unagreed IDE config)
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

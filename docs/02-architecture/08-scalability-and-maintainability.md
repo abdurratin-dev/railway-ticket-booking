@@ -6,13 +6,13 @@ Target scale: demo (A-08: ≤ ~100 trains, ≤ ~10k bookings, ~50 concurrent use
 
 ### Bottleneck order (expected) and mitigations
 
-| Rank | Bottleneck | Mitigation now | Later (no rewrite) |
-|------|-----------|----------------|--------------------|
-| 1 | Seat contention on popular trips | Single-document conditional updates (atomic, no locks held across requests); short holds (Q-06) | Shard `seatInventory` by trip key |
-| 2 | Search queries | Indexes: schedules `(origin,destination,date)`, trains, bookings `(pnr)` unique, `(userId,createdAt)` | Precomputed availability snapshots, Redis cache of static schedules |
-| 3 | API throughput | Stateless API (JWT) → horizontal replicas behind LB | Connection-pool sizing per replica |
-| 4 | Gateway latency/IPN bursts | Fast ack + async processing of IPN side-effects | Queue (BullMQ/SQS) for reconciliation |
-| 5 | Static assets | Next.js CDN caching for public pages | — |
+| Rank | Bottleneck                       | Mitigation now                                                                                        | Later (no rewrite)                                                  |
+| ---- | -------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| 1    | Seat contention on popular trips | Single-document conditional updates (atomic, no locks held across requests); short holds (Q-06)       | Shard `seatInventory` by trip key                                   |
+| 2    | Search queries                   | Indexes: schedules `(origin,destination,date)`, trains, bookings `(pnr)` unique, `(userId,createdAt)` | Precomputed availability snapshots, Redis cache of static schedules |
+| 3    | API throughput                   | Stateless API (JWT) → horizontal replicas behind LB                                                   | Connection-pool sizing per replica                                  |
+| 4    | Gateway latency/IPN bursts       | Fast ack + async processing of IPN side-effects                                                       | Queue (BullMQ/SQS) for reconciliation                               |
+| 5    | Static assets                    | Next.js CDN caching for public pages                                                                  | —                                                                   |
 
 ```mermaid
 flowchart LR
@@ -63,23 +63,23 @@ flowchart TB
 
 ### Documentation living in-repo
 
-| Artifact | Purpose |
-|----------|---------|
-| `AGENTS.md` | engineering rules; updated on decision change (authoritative) |
-| `docs/01-requirements/` | SRS, open questions |
-| `docs/02-architecture/` | this set |
-| `docs/adr/` | one ADR per resolved architectural decision (start at scaffolding) |
-| API doc (D13) | endpoint reference generated/manual — TBD |
+| Artifact                | Purpose                                                            |
+| ----------------------- | ------------------------------------------------------------------ |
+| `AGENTS.md`             | engineering rules; updated on decision change (authoritative)      |
+| `docs/01-requirements/` | SRS, open questions                                                |
+| `docs/02-architecture/` | this set                                                           |
+| `docs/adr/`             | one ADR per resolved architectural decision (start at scaffolding) |
+| API doc (D13)           | endpoint reference generated/manual — TBD                          |
 
 ### Testing architecture (supports D7 choice)
 
-| Layer | What | How (no code yet) |
-|-------|------|--------------------|
-| Unit | services, fare calc, state machine, policy | pure functions, mocked repos |
-| Integration | API routes w/ real validation + auth | Supertest-style + in-memory/test MongoDB |
-| Concurrency | seat race (AC-008), duplicate IPN (EC-020) | parallel requests in test |
-| Contract | FE↔BE DTO compatibility | shared Zod schemas (D6) tested directly |
-| E2E (optional, later) | search→book→pay→ticket | Playwright ⏳ not committed |
+| Layer                 | What                                       | How (no code yet)                        |
+| --------------------- | ------------------------------------------ | ---------------------------------------- |
+| Unit                  | services, fare calc, state machine, policy | pure functions, mocked repos             |
+| Integration           | API routes w/ real validation + auth       | Supertest-style + in-memory/test MongoDB |
+| Concurrency           | seat race (AC-008), duplicate IPN (EC-020) | parallel requests in test                |
+| Contract              | FE↔BE DTO compatibility                    | shared Zod schemas (D6) tested directly  |
+| E2E (optional, later) | search→book→pay→ticket                     | Playwright ⏳ not committed              |
 
 ## 8.3 Technical-debt guards
 

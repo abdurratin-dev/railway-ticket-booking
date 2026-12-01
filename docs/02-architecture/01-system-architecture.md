@@ -84,20 +84,20 @@ flowchart LR
 
 ## 1.5 Deployment topology (demo)
 
-| Environment | Frontend | Backend | DB | Notes |
-|-------------|----------|---------|-----|-------|
-| Local dev | `next dev` | `tsx watch` / `nodemon` | Local or Atlas M0 | `.env` per AGENTS.md §9 |
-| Demo deploy ⏳ | Vercel or static `next build` | Single Node process (Render/Railway/Fly — D12) | MongoDB Atlas | One origin preferred; CORS allowlist if split |
-| Scale-out (future) | CDN caching | Multiple stateless API replicas + LB | Atlas replica set | Requires externalizing hold-expiry jobs (ARC-8) |
+| Environment        | Frontend                      | Backend                                        | DB                | Notes                                           |
+| ------------------ | ----------------------------- | ---------------------------------------------- | ----------------- | ----------------------------------------------- |
+| Local dev          | `next dev`                    | `tsx watch` / `nodemon`                        | Local or Atlas M0 | `.env` per AGENTS.md §9                         |
+| Demo deploy ⏳     | Vercel or static `next build` | Single Node process (Render/Railway/Fly — D12) | MongoDB Atlas     | One origin preferred; CORS allowlist if split   |
+| Scale-out (future) | CDN caching                   | Multiple stateless API replicas + LB           | Atlas replica set | Requires externalizing hold-expiry jobs (ARC-8) |
 
 **Session/state rule:** the API must be **stateless** (JWT, no server sessions) so multiple replicas work later — this constrains the auth decision (ARC-3, D4).
 
 ## 1.6 Technology responsibilities
 
-| Technology | Responsibility | Not responsible for |
-|------------|----------------|---------------------|
-| Next.js (App Router, `src/app`) | Rendering, routing, UI state, SEO for public pages, BFF-style typed API client | Business rules, direct DB access |
-| Tailwind CSS | All styling (AGENTS.md §4) | — |
-| Express | REST API, validation, auth, business logic, payment integration | UI rendering |
-| MongoDB + Mongoose | Persistence, indexes, transactions/conditional updates for seat locks | Business decisions |
-| SSLCOMMERZ | Payment acquisition, sandbox testing, IPN/validation callbacks | Booking state (our system owns it) |
+| Technology                      | Responsibility                                                                 | Not responsible for                |
+| ------------------------------- | ------------------------------------------------------------------------------ | ---------------------------------- |
+| Next.js (App Router, `src/app`) | Rendering, routing, UI state, SEO for public pages, BFF-style typed API client | Business rules, direct DB access   |
+| Tailwind CSS                    | All styling (AGENTS.md §4)                                                     | —                                  |
+| Express                         | REST API, validation, auth, business logic, payment integration                | UI rendering                       |
+| MongoDB + Mongoose              | Persistence, indexes, transactions/conditional updates for seat locks          | Business decisions                 |
+| SSLCOMMERZ                      | Payment acquisition, sandbox testing, IPN/validation callbacks                 | Booking state (our system owns it) |

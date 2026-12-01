@@ -73,12 +73,12 @@ sequenceDiagram
 
 ## 4.3 Seat hold & expiry (FR-009/010, BR-004/006)
 
-| Concern | Design | Pending |
-|---------|--------|---------|
-| Atomicity | Prefer **conditional update** (`findOneAndUpdate` on seat-state document, single-doc atomicity) over multi-doc transactions for demo scale; document why | D9/Q-22 |
-| Hold creation | Booking creation locks seats with `holdExpiresAt` in one conditional op; failure ⇒ 409 (EC-001) | — |
-| Expiry | Lazy check on read **+** periodic in-process sweep (`setInterval`) marking `pending` bookings past `expiresAt` as `expired` and releasing seats | Q-06/Q-23 (duration + mechanism) |
-| Payment after expiry (EC-003) | Payment validation checks booking is still `pending` and unexpired; else → gateway refund/void path or `failed` (requires SSLCOMMERZ refund policy — Q-41) | Q-04 |
+| Concern                       | Design                                                                                                                                                     | Pending                          |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| Atomicity                     | Prefer **conditional update** (`findOneAndUpdate` on seat-state document, single-doc atomicity) over multi-doc transactions for demo scale; document why   | D9/Q-22                          |
+| Hold creation                 | Booking creation locks seats with `holdExpiresAt` in one conditional op; failure ⇒ 409 (EC-001)                                                            | —                                |
+| Expiry                        | Lazy check on read **+** periodic in-process sweep (`setInterval`) marking `pending` bookings past `expiresAt` as `expired` and releasing seats            | Q-06/Q-23 (duration + mechanism) |
+| Payment after expiry (EC-003) | Payment validation checks booking is still `pending` and unexpired; else → gateway refund/void path or `failed` (requires SSLCOMMERZ refund policy — Q-41) | Q-04                             |
 
 ## 4.4 SSLCOMMERZ integration flow (decided gateway)
 
@@ -124,16 +124,16 @@ sequenceDiagram
 
 ### SSLCOMMERZ design rules
 
-| # | Rule | Rationale |
-|---|------|-----------|
-| P-1 | **Never trust the browser return URL.** Only a successful *validation API* response confirms payment. | Return URL is forgeable (EC-026-analog) |
-| P-2 | **Idempotent handling:** IPN may repeat/out-of-order; confirm-at-most-once via state-guarded update (`pending→confirmed` conditional) | BR-017, NFR |
-| P-3 | **Amount check:** validated amount must equal our server-computed intent amount | BR-018 |
-| P-4 | **tranId** encodes our `paymentId`/`pnr`; map back without trusting client fields | Traceability |
-| P-5 | IPN endpoint is public but rate-limited + payload-validated; failures retried by gateway | Availability |
-| P-6 | All gateway calls behind a **`PaymentGateway` interface** (ARC-7) so SSLCOMMERZ is swappable and mockable in tests | FR-017 |
-| P-7 | Store credentials + IPN secret in env only; never logged | AGENTS.md §5 |
-| P-8 | Webhook/return handlers must respond fast (<1s); heavy work queued/async | Gateway timeouts |
+| #   | Rule                                                                                                                                  | Rationale                               |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| P-1 | **Never trust the browser return URL.** Only a successful _validation API_ response confirms payment.                                 | Return URL is forgeable (EC-026-analog) |
+| P-2 | **Idempotent handling:** IPN may repeat/out-of-order; confirm-at-most-once via state-guarded update (`pending→confirmed` conditional) | BR-017, NFR                             |
+| P-3 | **Amount check:** validated amount must equal our server-computed intent amount                                                       | BR-018                                  |
+| P-4 | **tranId** encodes our `paymentId`/`pnr`; map back without trusting client fields                                                     | Traceability                            |
+| P-5 | IPN endpoint is public but rate-limited + payload-validated; failures retried by gateway                                              | Availability                            |
+| P-6 | All gateway calls behind a **`PaymentGateway` interface** (ARC-7) so SSLCOMMERZ is swappable and mockable in tests                    | FR-017                                  |
+| P-7 | Store credentials + IPN secret in env only; never logged                                                                              | AGENTS.md §5                            |
+| P-8 | Webhook/return handlers must respond fast (<1s); heavy work queued/async                                                              | Gateway timeouts                        |
 
 ⏳ **Open for SSLCOMMERZ:** exact endpoint URLs & payload fields (verify against current official docs at implementation time), currency (Q-32 — SSLCOMMERZ is primarily **BDT**; confirm), sandbox store provisioning (Q-42), refund/cancellation flow (Q-41), whether SSLCOMMERZ ships in MVP or phase 2 (Q-40).
 

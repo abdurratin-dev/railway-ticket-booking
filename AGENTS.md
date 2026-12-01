@@ -7,11 +7,13 @@ Instructions for all AI agents and developers working in this repository. Follow
 Full-stack Railway Ticket Booking System.
 
 **Confirmed stack (do not change without updating this file):**
+
 - Frontend: Next.js + TypeScript + Tailwind CSS
 - Backend: Node.js + Express.js + TypeScript
 - Database: MongoDB
 
 **Architecture principles:**
+
 - Follow the frontend/backend separation defined in §4.
 - Keep business logic out of UI components and out of route handlers where a service layer can hold it.
 - Small, composable modules over large multi-purpose files.
@@ -31,7 +33,7 @@ Full-stack Railway Ticket Booking System.
 - Use named exports by default; default exports only for Next.js pages/layouts.
 - No `any` (see §3). Prefer precise types over type assertions (`as`).
 - Keep files focused; split when a file exceeds ~300 lines of meaningful code.
-- Comments explain *why*, not *what*. No commented-out code in commits.
+- Comments explain _why_, not _what_. No commented-out code in commits.
 
 ## 3. TypeScript Strict Mode
 
@@ -65,12 +67,14 @@ Full-stack Railway Ticket Booking System.
 ## 6. Database & API Design Standards
 
 **MongoDB:**
+
 - Define Mongoose schemas/models with explicit types; enable required fields and sensible defaults.
 - Index fields used in queries (lookup by train, date, PNR, user) — record chosen indexes in code comments or docs.
 - Use consistent timestamp fields (`createdAt`, `updatedAt`) via schema timestamps.
 - Design for atomic seat-booking operations (transactions or conditional updates) — implementation decided in phase 1 (§11).
 
 **API:**
+
 - RESTful, resource-based, versioned prefix `/api/v1` (confirm in §11).
 - Standard methods: `GET` read, `POST` create, `PUT/PATCH` update, `DELETE` delete.
 - Consistent JSON error envelope, e.g. `{ "error": { "code": string, "message": string } }`.
@@ -97,6 +101,7 @@ Full-stack Railway Ticket Booking System.
 ## 9. Git & Environment Variables
 
 **Git:**
+
 - Branches: `main` for stable code; feature branches `feat/<short-desc>`, fixes `fix/<short-desc>`, chores `chore/<short-desc>`.
 - Conventional Commits: `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:` — imperative, concise subject.
 - Never commit `.env*`, secrets, `node_modules`, build outputs, or IDE config not agreed by the team. Verify `.gitignore` covers these.
@@ -104,6 +109,7 @@ Full-stack Railway Ticket Booking System.
 - Do not rewrite published history.
 
 **Environment variables:**
+
 - All config via env vars read and validated at startup (fail fast on missing required vars).
 - Provide `.env.example` listing every variable with placeholder values and comments.
 - `.env` and `.env.local` are git-ignored; only `.env.example` is committed.
@@ -121,19 +127,19 @@ Full-stack Railway Ticket Booking System.
 
 Track open questions here until decided. Move resolved items into the relevant section above.
 
-| # | Decision | Status | Notes |
-|---|----------|--------|-------|
-| D1 | Repo layout: monorepo (`apps/web`, `apps/api`) vs separate folders | Open | Affects shared types location (§4) |
-| D2 | Shared types/package location and import strategy | Open | Depends on D1 |
-| D3 | API versioning prefix (`/api/v1` vs `/api`) | Open | §6 |
-| D4 | Auth mechanism: JWT (access+refresh) vs session | Open | §5, §9 |
-| D5 | User roles and permission model | Open | §5 |
-| D6 | Schema/validation library (Zod vs alternatives) | Open | §3, §5 |
-| D7 | Test framework choice (Jest/Vitest + Supertest) | Open | §7 |
-| D8 | Pagination style (offset vs cursor) | Open | §6 |
-| D9 | Booking atomicity approach (Mongo transactions vs conditional update) | Open | §6 |
-| D10 | Payment provider: **SSLCOMMERZ** (sandbox for demo) | **Resolved** | Decided by stakeholder; flow in `docs/02-architecture/04-booking-payment-flow.md`. Open sub-questions: MVP vs post-MVP timing (Q-40), currency (Q-32) |
-| D11 | Product rules: seat classes, fare calculation, cancellation/refund policy | Open | Must not be invented |
-| D12 | Deployment target and CI/CD provider | Open | §8, §9 |
-| D13 | API documentation tool/location | Open | §8 |
-| D14 | Branch protection / PR review process | Open | §9 |
+| #   | Decision                                                                  | Status       | Notes                                                                                                                                                 |
+| --- | ------------------------------------------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D1  | Repo layout: monorepo (`apps/web`, `apps/api`) vs separate folders        | **Resolved** | npm workspaces monorepo: `apps/web`, `apps/api`, `packages/contracts` — initialized in Phase 0 (see `docs/adr/0001-monorepo-and-tooling.md`)          |
+| D2  | Shared types/package location and import strategy                         | **Resolved** | `packages/contracts` (`@railway/contracts`), consumed as TS source; web via `transpilePackages`, api via tsx                                          |
+| D3  | API versioning prefix (`/api/v1` vs `/api`)                               | Open         | §6 (provisional `/api/v1` used in scaffold)                                                                                                           |
+| D4  | Auth mechanism: JWT (access+refresh) vs session                           | Open         | §5, §9                                                                                                                                                |
+| D5  | User roles and permission model                                           | Open         | §5                                                                                                                                                    |
+| D6  | Schema/validation library (Zod vs alternatives)                           | **Resolved** | **Zod** — chosen by stakeholder; used for env validation at startup and required on every endpoint (§3, §5)                                           |
+| D7  | Test framework choice (Jest/Vitest + Supertest)                           | **Resolved** | **Vitest** everywhere + **Supertest** for API integration tests (wired in Phase 0; §7)                                                                |
+| D8  | Pagination style (offset vs cursor)                                       | Open         | §6                                                                                                                                                    |
+| D9  | Booking atomicity approach (Mongo transactions vs conditional update)     | Open         | §6                                                                                                                                                    |
+| D10 | Payment provider: **SSLCOMMERZ** (sandbox for demo)                       | **Resolved** | Decided by stakeholder; flow in `docs/02-architecture/04-booking-payment-flow.md`. Open sub-questions: MVP vs post-MVP timing (Q-40), currency (Q-32) |
+| D11 | Product rules: seat classes, fare calculation, cancellation/refund policy | Open         | Must not be invented                                                                                                                                  |
+| D12 | Deployment target and CI/CD provider                                      | Open         | §8, §9                                                                                                                                                |
+| D13 | API documentation tool/location                                           | Open         | §8                                                                                                                                                    |
+| D14 | Branch protection / PR review process                                     | Open         | §9                                                                                                                                                    |

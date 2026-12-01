@@ -4,28 +4,28 @@ Mobile-first: design at 360px, enhance upward. Serves NFR-015 (responsive), NFR-
 
 ## 6.1 Breakpoints (Tailwind defaults)
 
-| Token | Min-width | Target |
-|-------|-----------|--------|
-| `sm` | 640px | large phones (landscape) |
-| `md` | 768px | tablets |
-| `lg` | 1024px | small laptops → **desktop layouts activate** |
-| `xl` | 1280px | laptops — max content width caps here |
-| `2xl` | 1536px | large monitors — extra whitespace only, no wider content |
+| Token | Min-width | Target                                                   |
+| ----- | --------- | -------------------------------------------------------- |
+| `sm`  | 640px     | large phones (landscape)                                 |
+| `md`  | 768px     | tablets                                                  |
+| `lg`  | 1024px    | small laptops → **desktop layouts activate**             |
+| `xl`  | 1280px    | laptops — max content width caps here                    |
+| `2xl` | 1536px    | large monitors — extra whitespace only, no wider content |
 
 **Content max-width:** 1200px centered (`max-w-6xl`); prose 65ch. Touch targets ≥44px at all sizes (§08).
 
 ## 6.2 Page grid by breakpoint
 
-| Page | 360–639 | 640–1023 | 1024+ |
-|------|---------|----------|-------|
-| Home/search | stacked fields, full-width CTA | 2-col form in hero | hero + horizontal form row |
-| Results | cards full-width, no sidebar, `[Filters]` bar | 2-col grid | filters sidebar 240px + list |
-| Seats | coach tabs scroll-x, grid fit-width, legend collapsible | grid + summary below | grid + **sticky right sidebar** (trip + fare) |
-| Passengers | stacked cards | 2-col cards | 2-col + sticky fare rail |
-| Payment | stacked, sticky bottom bar (total + CTA) | 2-col method + order | method list left, order card right (sticky) |
-| Ticket | single column, QR 160px | centered card | centered card + actions row |
-| Admin shell | hamburger → drawer, tables → cards | icon-rail sidebar + tables | 240px sidebar + full tables |
-| Staff verify | full-width camera/PIR input, big verdict | centered 640px column | centered 640px column |
+| Page         | 360–639                                                 | 640–1023                   | 1024+                                         |
+| ------------ | ------------------------------------------------------- | -------------------------- | --------------------------------------------- |
+| Home/search  | stacked fields, full-width CTA                          | 2-col form in hero         | hero + horizontal form row                    |
+| Results      | cards full-width, no sidebar, `[Filters]` bar           | 2-col grid                 | filters sidebar 240px + list                  |
+| Seats        | coach tabs scroll-x, grid fit-width, legend collapsible | grid + summary below       | grid + **sticky right sidebar** (trip + fare) |
+| Passengers   | stacked cards                                           | 2-col cards                | 2-col + sticky fare rail                      |
+| Payment      | stacked, sticky bottom bar (total + CTA)                | 2-col method + order       | method list left, order card right (sticky)   |
+| Ticket       | single column, QR 160px                                 | centered card              | centered card + actions row                   |
+| Admin shell  | hamburger → drawer, tables → cards                      | icon-rail sidebar + tables | 240px sidebar + full tables                   |
+| Staff verify | full-width camera/PIR input, big verdict                | centered 640px column      | centered 640px column                         |
 
 ## 6.3 Navigation model
 

@@ -44,28 +44,28 @@ flowchart TB
     MIDDLE --> ENV[JSON envelope to client]
 ```
 
-| Error class | Raised where | HTTP | Example codes |
-|-------------|--------------|------|---------------|
-| Validation | middleware (D6 schema fail) | 400 | `VALIDATION_ERROR` (+`details`) |
-| Unauthenticated | auth middleware | 401 | `TOKEN_INVALID`, `TOKEN_EXPIRED` |
-| Forbidden | rbac / ownership | 403 | `FORBIDDEN` |
-| Not found | services | 404 | `BOOKING_NOT_FOUND`, `TRAIN_NOT_FOUND` |
-| Conflict / state | services (BR-011) | 409 | `SEAT_UNAVAILABLE`, `ILLEGAL_TRANSITION`, `DUPLICATE_PNR` |
-| Policy | cancellations | 409/422 | `CANCELLATION_WINDOW` (Q-17) |
-| Payment | payments module | 422/502 | `PAYMENT_INVALID`, `AMOUNT_MISMATCH` |
-| Unavailable | DB/gateway outage | 503 | `SERVICE_UNAVAILABLE` (AC-036) |
-| Unexpected | anywhere (safety net) | 500 | `INTERNAL_ERROR` (generic msg in prod) |
+| Error class      | Raised where                | HTTP    | Example codes                                             |
+| ---------------- | --------------------------- | ------- | --------------------------------------------------------- |
+| Validation       | middleware (D6 schema fail) | 400     | `VALIDATION_ERROR` (+`details`)                           |
+| Unauthenticated  | auth middleware             | 401     | `TOKEN_INVALID`, `TOKEN_EXPIRED`                          |
+| Forbidden        | rbac / ownership            | 403     | `FORBIDDEN`                                               |
+| Not found        | services                    | 404     | `BOOKING_NOT_FOUND`, `TRAIN_NOT_FOUND`                    |
+| Conflict / state | services (BR-011)           | 409     | `SEAT_UNAVAILABLE`, `ILLEGAL_TRANSITION`, `DUPLICATE_PNR` |
+| Policy           | cancellations               | 409/422 | `CANCELLATION_WINDOW` (Q-17)                              |
+| Payment          | payments module             | 422/502 | `PAYMENT_INVALID`, `AMOUNT_MISMATCH`                      |
+| Unavailable      | DB/gateway outage           | 503     | `SERVICE_UNAVAILABLE` (AC-036)                            |
+| Unexpected       | anywhere (safety net)       | 500     | `INTERNAL_ERROR` (generic msg in prod)                    |
 
 ## 5.4 Layer responsibilities
 
-| Layer | Responsibility |
-|-------|----------------|
-| Route validators | Reject bad input **before** services run (400 + `details`) |
-| Services | Throw domain errors; never format HTTP responses themselves |
-| Repositories | Translate Mongo errors (duplicate key → Conflict, cast → Validation); never swallow |
-| Error middleware | Map error class → status + envelope; log with request ID; redact secrets; hide stack in prod |
+| Layer             | Responsibility                                                                                              |
+| ----------------- | ----------------------------------------------------------------------------------------------------------- |
+| Route validators  | Reject bad input **before** services run (400 + `details`)                                                  |
+| Services          | Throw domain errors; never format HTTP responses themselves                                                 |
+| Repositories      | Translate Mongo errors (duplicate key → Conflict, cast → Validation); never swallow                         |
+| Error middleware  | Map error class → status + envelope; log with request ID; redact secrets; hide stack in prod                |
 | `api-client` (FE) | Parse envelope → typed `ApiError`; 401 ⇒ attempt refresh once then logout; 409 seat ⇒ re-fetch availability |
-| UI | Render `message` inline; map known codes to friendly copy; generic fallback |
+| UI                | Render `message` inline; map known codes to friendly copy; generic fallback                                 |
 
 ## 5.5 Logging & observability (demo-level)
 

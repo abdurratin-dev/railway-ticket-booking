@@ -61,13 +61,13 @@ Serves US-030…US-033, FR-035–FR-037, AC-031–AC-033. Role: `staff` (or admi
 
 ### Verdict matrix (visual + copy)
 
-| Verdict (API) | Banner | Color | Message copy |
-|---------------|--------|-------|--------------|
-| `VALID` | ✔ VALID | success-600 | "Ticket confirmed for this trip." |
-| `CANCELLED` | ✕ CANCELLED | danger-600 | "This booking was cancelled. Do not accept." |
-| `NOT_CONFIRMED` | ⚠ NOT CONFIRMED | warning-600 | "Payment not completed (pending)." |
-| `TRIP_MISMATCH` | ⚠ DIFFERENT TRIP | info-500 | "Valid ticket, but for {date}/{train} — not this trip." (AC-032) |
-| `INVALID` | ✕ INVALID | danger-600 | "Ticket not found — check the code." (AC-033) |
+| Verdict (API)   | Banner           | Color       | Message copy                                                     |
+| --------------- | ---------------- | ----------- | ---------------------------------------------------------------- |
+| `VALID`         | ✔ VALID          | success-600 | "Ticket confirmed for this trip."                                |
+| `CANCELLED`     | ✕ CANCELLED      | danger-600  | "This booking was cancelled. Do not accept."                     |
+| `NOT_CONFIRMED` | ⚠ NOT CONFIRMED  | warning-600 | "Payment not completed (pending)."                               |
+| `TRIP_MISMATCH` | ⚠ DIFFERENT TRIP | info-500    | "Valid ticket, but for {date}/{train} — not this trip." (AC-032) |
+| `INVALID`       | ✕ INVALID        | danger-600  | "Ticket not found — check the code." (AC-033)                    |
 
 - All verdicts: icon + word + color (never color alone), message below, `aria-live="assertive"` so screen readers announce immediately.
 - Server/network failure ≠ verdict: red banner "Cannot reach server. Check connection and retry." + [Retry] (§07) — distinct from INVALID.

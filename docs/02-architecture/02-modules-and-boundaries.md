@@ -2,14 +2,14 @@
 
 ## 2.1 Hard boundaries (invariants)
 
-| # | Rule | Enforced by |
-|---|------|-------------|
-| B-1 | Frontend never imports Mongoose models or connects to MongoDB. | Lint/review + code review (AGENTS.md §4) |
-| B-2 | Backend never imports React/Next.js modules. | Separate tsconfig projects |
-| B-3 | Cross-cutting contracts (DTO types, error codes, enums) live in **one shared location**, imported by both sides — never duplicated. | ⏳ D1/D2 (repo layout) |
-| B-4 | Business rules (fare calc, state transitions, seat allocation) exist **only** in backend services. | Layer review |
-| B-5 | The browser never sees secrets: `MONGODB_URI`, `JWT_SECRET`, SSLCOMMERZ store credentials are server-only env vars. | AGENTS.md §9 |
-| B-6 | All API calls go through one typed client module (`api-client`), not ad-hoc `fetch`. | Review |
+| #   | Rule                                                                                                                                | Enforced by                              |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| B-1 | Frontend never imports Mongoose models or connects to MongoDB.                                                                      | Lint/review + code review (AGENTS.md §4) |
+| B-2 | Backend never imports React/Next.js modules.                                                                                        | Separate tsconfig projects               |
+| B-3 | Cross-cutting contracts (DTO types, error codes, enums) live in **one shared location**, imported by both sides — never duplicated. | ⏳ D1/D2 (repo layout)                   |
+| B-4 | Business rules (fare calc, state transitions, seat allocation) exist **only** in backend services.                                  | Layer review                             |
+| B-5 | The browser never sees secrets: `MONGODB_URI`, `JWT_SECRET`, SSLCOMMERZ store credentials are server-only env vars.                 | AGENTS.md §9                             |
+| B-6 | All API calls go through one typed client module (`api-client`), not ad-hoc `fetch`.                                                | Review                                   |
 
 ## 2.2 Backend module map (Express)
 
@@ -45,19 +45,19 @@ flowchart TB
 
 ### Module responsibilities (single source of truth)
 
-| Module | Owns | Must NOT do |
-|--------|------|-------------|
-| `auth` | Credentials, token issuance/refresh, login rate-limit | Role definitions beyond token claims |
-| `users` | User records, role assignment (admin) | Booking logic |
-| `trains` | Train definitions, coach/seat-map config | Availability computation |
-| `schedules` | Recurring runs, stops, times; date expansion | Pricing |
-| `search` | Query planning for availability results | Writes |
-| `seats` | Availability state, hold creation/expiry, atomic seat lock (D9/Q-22) | Payment, PNR |
-| `bookings` | Booking aggregate, state machine (Q-04), passengers, PNR generation | Direct payment gateway calls (delegates to `payments`) |
-| `payments` | Payment intents, simulated cash, **SSLCOMMERZ adapter**, IPN/validation handling, idempotency | Booking state transitions (emits result; `bookings` applies it) |
-| `tickets` | e-ticket projection, QR payload build, staff validation verdict | Issuing tickets for unconfirmed bookings |
-| `cancellations` | Cancellation policy (Q-17), refund computation, seat release orchestration | — |
-| `admin` | Admin-only orchestration + seed/reset (env-guarded, Q-35) | Duplicating other modules' logic |
+| Module          | Owns                                                                                          | Must NOT do                                                     |
+| --------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `auth`          | Credentials, token issuance/refresh, login rate-limit                                         | Role definitions beyond token claims                            |
+| `users`         | User records, role assignment (admin)                                                         | Booking logic                                                   |
+| `trains`        | Train definitions, coach/seat-map config                                                      | Availability computation                                        |
+| `schedules`     | Recurring runs, stops, times; date expansion                                                  | Pricing                                                         |
+| `search`        | Query planning for availability results                                                       | Writes                                                          |
+| `seats`         | Availability state, hold creation/expiry, atomic seat lock (D9/Q-22)                          | Payment, PNR                                                    |
+| `bookings`      | Booking aggregate, state machine (Q-04), passengers, PNR generation                           | Direct payment gateway calls (delegates to `payments`)          |
+| `payments`      | Payment intents, simulated cash, **SSLCOMMERZ adapter**, IPN/validation handling, idempotency | Booking state transitions (emits result; `bookings` applies it) |
+| `tickets`       | e-ticket projection, QR payload build, staff validation verdict                               | Issuing tickets for unconfirmed bookings                        |
+| `cancellations` | Cancellation policy (Q-17), refund computation, seat release orchestration                    | —                                                               |
+| `admin`         | Admin-only orchestration + seed/reset (env-guarded, Q-35)                                     | Duplicating other modules' logic                                |
 
 > Note: `cancellations` may be folded into `bookings` if it stays small — decide at scaffolding (ARC-9 A-1).
 
@@ -111,12 +111,12 @@ flowchart TB
 
 ### Frontend responsibilities
 
-| Area | Owns | Must NOT do |
-|------|------|-------------|
-| Pages (`src/app`) | Routing, layouts, metadata, page-level composition | Business rules, direct API-shape knowledge |
-| Features (`src/features`) | UI state (forms, seat pick, payment step), rendering | Computing fares, deciding state transitions |
-| `api-client` | All HTTP calls, auth header injection, error-envelope parsing, redirect-on-401 | Retrying non-idempotent writes automatically |
-| Auth store | Storing/access tokens (memory + refresh strategy per D4), role flags for UI gating | Treating UI gating as security (server enforces) |
+| Area                      | Owns                                                                               | Must NOT do                                      |
+| ------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------ |
+| Pages (`src/app`)         | Routing, layouts, metadata, page-level composition                                 | Business rules, direct API-shape knowledge       |
+| Features (`src/features`) | UI state (forms, seat pick, payment step), rendering                               | Computing fares, deciding state transitions      |
+| `api-client`              | All HTTP calls, auth header injection, error-envelope parsing, redirect-on-401     | Retrying non-idempotent writes automatically     |
+| Auth store                | Storing/access tokens (memory + refresh strategy per D4), role flags for UI gating | Treating UI gating as security (server enforces) |
 
 **UI gating is cosmetic only** — every protected action is re-checked server-side (B-4, FR-038).
 

@@ -1,0 +1,92 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens — docs/05-ui-ux/01-design-system.md (UX-1).
+ * Tailwind v4 @theme: each token maps 1:1 to a utility
+ * (e.g. --color-primary-600 → bg-primary-600, text-primary-600).
+ */
+@theme {
+  /* Brand — rail blue (UX-1 §1.2) */
+  --color-primary-50: #eef4ff;
+  --color-primary-100: #dce7ff;
+  --color-primary-500: #3b6be8;
+  --color-primary-600: #2554d8;
+  --color-primary-700: #1d43b0;
+  --color-primary-900: #142c6e;
+
+  /* Neutral — slate scale (UX-1 §1.2) */
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f8fafc;
+  --color-neutral-100: #f1f5f9;
+  --color-neutral-200: #e2e8f0;
+  --color-neutral-400: #94a3b8;
+  --color-neutral-600: #475569;
+  --color-neutral-800: #1e293b;
+  --color-neutral-900: #0f172a;
+
+  /* Semantic / status — map 1:1 to booking states (UX-1 §1.2) */
+  --color-success-50: #ecfdf5;
+  --color-success-500: #10b981;
+  --color-success-600: #059669;
+  --color-warning-50: #fffbeb;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+  --color-danger-50: #fef2f2;
+  --color-danger-500: #ef4444;
+  --color-danger-600: #dc2626;
+  --color-info-50: #f0f9ff;
+  --color-info-500: #0ea5e9;
+  --color-info-600: #0284c7;
+  --color-seat: #cbd5e1; /* out_of_service (UX-1 §1.2) */
+
+  /* Radius (UX-1 §1.5) */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  /* Elevation (UX-1 §1.5) — borders do most of the separation */
+  --shadow-1: 0 1px 2px rgb(15 23 42 / 0.06);
+  --shadow-2: 0 4px 12px rgb(15 23 42 / 0.08);
+  --shadow-3: 0 12px 32px rgb(15 23 42 / 0.16);
+
+  /* Motion (UX-1 §1.7): 120–200ms, ease-out */
+  --ease-rail: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Type (UX-1 §1.3) — Inter first when present, system stack otherwise */
+  --font-sans:
+    Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Base (UX-1 §1.4: page bg neutral-50, body text neutral-800) */
+body {
+  background-color: var(--color-neutral-50);
+  color: var(--color-neutral-800);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A-08: visible focus ring everywhere (primary-600, 2px/2px offset) */
+:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+}
+
+/* UX-8 §8.6: reduce motion — keep state changes, drop animation */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* UX-3 §3.7 print stylesheet — ticket only, no chrome */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}
