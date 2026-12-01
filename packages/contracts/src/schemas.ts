@@ -14,9 +14,7 @@ export const stationCodeSchema = z
   .max(8, 'Station codes are at most 8 characters');
 
 /** ISO date `YYYY-MM-DD` (API-1 §4). */
-export const isoDateSchema = z
-  .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, 'Use the format YYYY-MM-DD');
+export const isoDateSchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use the format YYYY-MM-DD');
 
 /**
  * GET /search query (API-3). Past-date rejection (AC-003) needs "today" and

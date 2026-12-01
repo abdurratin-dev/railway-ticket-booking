@@ -29,7 +29,8 @@ import { cn } from '@/lib/cn';
  * no scaffolding of features beyond the current phase).
  */
 
-type AdminNavId = 'overview' | 'trains' | 'stations' | 'schedules' | 'bookings' | 'users' | 'payments' | 'seed';
+type AdminNavId =
+  'overview' | 'trains' | 'stations' | 'schedules' | 'bookings' | 'users' | 'payments' | 'seed';
 
 interface AdminNavItem {
   id: AdminNavId;
@@ -49,13 +50,7 @@ const ADMIN_NAV: readonly AdminNavItem[] = [
   { id: 'seed', label: 'Seed data', icon: Database, href: '/admin/seed' },
 ];
 
-function NavList({
-  activeId,
-  onNavigate,
-}: {
-  activeId: AdminNavId;
-  onNavigate?: () => void;
-}) {
+function NavList({ activeId, onNavigate }: { activeId: AdminNavId; onNavigate?: () => void }) {
   return (
     <nav aria-label="Admin sections" className="flex flex-col gap-1">
       {ADMIN_NAV.map((item) => {

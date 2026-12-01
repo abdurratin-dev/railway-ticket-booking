@@ -54,7 +54,9 @@ export function PaymentStep() {
       (caught: unknown) => {
         setPaying(false);
         setError(
-          caught instanceof ApiError ? errorCopy(caught.code) : 'Something went wrong. Please try again.',
+          caught instanceof ApiError
+            ? errorCopy(caught.code)
+            : 'Something went wrong. Please try again.',
         );
       },
     );
@@ -76,9 +78,8 @@ export function PaymentStep() {
       <div className="mt-2">
         <h1 className="text-xl font-bold text-neutral-900 sm:text-2xl">Confirm and pay</h1>
         <p className="mt-1 text-sm text-neutral-600">
-          Booking reference{' '}
-          <span className="font-mono font-bold text-neutral-800">{pnr}</span> — your seats are
-          reserved while you pay.
+          Booking reference <span className="font-mono font-bold text-neutral-800">{pnr}</span> —
+          your seats are reserved while you pay.
         </p>
       </div>
 
@@ -137,8 +138,7 @@ export function PaymentStep() {
                   id="sslcommerz-disabled-reason"
                   className="mt-1 block text-sm text-neutral-600"
                 >
-                  Coming soon — the SSLCOMMERZ sandbox is not configured for this demo
-                  ⏳ Q-40.
+                  Coming soon — the SSLCOMMERZ sandbox is not configured for this demo ⏳ Q-40.
                 </span>
               </span>
             </div>

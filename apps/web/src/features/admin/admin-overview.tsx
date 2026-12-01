@@ -38,7 +38,9 @@ export function AdminOverview() {
           phase: 'error',
           key: queryKey,
           message:
-            error instanceof ApiError ? errorCopy(error.code) : 'Something went wrong. Please try again.',
+            error instanceof ApiError
+              ? errorCopy(error.code)
+              : 'Something went wrong. Please try again.',
         }),
     );
   }, [queryKey]);
@@ -89,11 +91,7 @@ export function AdminOverview() {
           <h1 className="text-xl font-bold text-neutral-900 sm:text-2xl">Overview</h1>
           <p className="mt-1 text-sm text-neutral-600">{formatDate(todayISO())}</p>
         </div>
-        <Button
-          variant="secondary"
-          onClick={retry}
-          loading={state.phase === 'loading'}
-        >
+        <Button variant="secondary" onClick={retry} loading={state.phase === 'loading'}>
           <RefreshCw aria-hidden="true" className="size-4" />
           Refresh
         </Button>
@@ -165,17 +163,30 @@ export function AdminOverview() {
               <caption className="sr-only">The eight most recent bookings across all users</caption>
               <thead>
                 <tr className="border-b border-neutral-200 text-left text-xs uppercase tracking-wide text-neutral-500">
-                  <th scope="col" className="py-2 pr-3 font-semibold">PNR</th>
-                  <th scope="col" className="py-2 pr-3 font-semibold">Route</th>
-                  <th scope="col" className="py-2 pr-3 font-semibold">Status</th>
-                  <th scope="col" className="py-2 pr-3 font-semibold">Booked at</th>
-                  <th scope="col" className="py-2 text-right font-semibold">Total</th>
+                  <th scope="col" className="py-2 pr-3 font-semibold">
+                    PNR
+                  </th>
+                  <th scope="col" className="py-2 pr-3 font-semibold">
+                    Route
+                  </th>
+                  <th scope="col" className="py-2 pr-3 font-semibold">
+                    Status
+                  </th>
+                  <th scope="col" className="py-2 pr-3 font-semibold">
+                    Booked at
+                  </th>
+                  <th scope="col" className="py-2 text-right font-semibold">
+                    Total
+                  </th>
                 </tr>
               </thead>
               <tbody>
                 {state.stats.recent.map((row) => (
                   <tr key={row.pnr} className="border-b border-neutral-100 last:border-0">
-                    <th scope="row" className="py-2.5 pr-3 text-left font-mono text-xs font-bold tracking-wider text-neutral-900">
+                    <th
+                      scope="row"
+                      className="py-2.5 pr-3 text-left font-mono text-xs font-bold tracking-wider text-neutral-900"
+                    >
                       <Link
                         href={`/bookings/${row.pnr}`}
                         className="rounded-sm text-primary-700 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"

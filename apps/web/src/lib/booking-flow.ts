@@ -42,9 +42,7 @@ function parseStored(raw: string | null): FlowState {
     return {
       flow,
       seats: Array.isArray(candidate.seats) ? (candidate.seats as SeatRef[]) : [],
-      passengers: Array.isArray(candidate.passengers)
-        ? (candidate.passengers as Passenger[])
-        : [],
+      passengers: Array.isArray(candidate.passengers) ? (candidate.passengers as Passenger[]) : [],
       pnr: typeof candidate.pnr === 'string' ? candidate.pnr : null,
     };
   } catch {
@@ -73,10 +71,7 @@ const MAX_SEATS = MOCK_CONFIG.maxSeatsPerBooking;
 /* Actions — pure decisions computed from current state, then committed. */
 
 /** Structural equality for the passenger list (order matters: seat order). */
-export function passengersEqual(
-  a: ReadonlyArray<Passenger>,
-  b: ReadonlyArray<Passenger>,
-): boolean {
+export function passengersEqual(a: ReadonlyArray<Passenger>, b: ReadonlyArray<Passenger>): boolean {
   return (
     a.length === b.length &&
     a.every(

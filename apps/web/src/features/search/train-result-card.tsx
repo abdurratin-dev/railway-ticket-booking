@@ -67,7 +67,9 @@ export function TrainResultCard({
 
         <p className="text-sm text-neutral-600">{originStation}</p>
         <p className="text-center text-xs text-neutral-600">
-          {result.stopsTouched === 0 ? 'Direct' : `${result.stopsTouched} stop${result.stopsTouched > 1 ? 's' : ''}`}
+          {result.stopsTouched === 0
+            ? 'Direct'
+            : `${result.stopsTouched} stop${result.stopsTouched > 1 ? 's' : ''}`}
         </p>
         <p className="text-right text-sm text-neutral-600">{destinationStation}</p>
       </div>

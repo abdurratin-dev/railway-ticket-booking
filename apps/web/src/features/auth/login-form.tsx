@@ -84,7 +84,9 @@ export function LoginForm() {
       (error: unknown) => {
         setSubmitting(false);
         setFormError(
-          error instanceof ApiError ? errorCopy(error.code) : 'Something went wrong. Please try again.',
+          error instanceof ApiError
+            ? errorCopy(error.code)
+            : 'Something went wrong. Please try again.',
         );
       },
     );

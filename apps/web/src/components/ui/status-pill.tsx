@@ -1,11 +1,4 @@
-import {
-  BadgeCheck,
-  Ban,
-  Clock3,
-  RefreshCw,
-  XCircle,
-  type LucideIcon,
-} from 'lucide-react';
+import { BadgeCheck, Ban, Clock3, RefreshCw, XCircle, type LucideIcon } from 'lucide-react';
 import type { BookingStatus } from '@railway/contracts';
 import { Badge } from './card';
 import { cn } from '@/lib/cn';
@@ -32,17 +25,15 @@ const STATUS_STYLES: Record<BookingStatus, StatusStyle> = {
   cancelled: { tone: 'danger', icon: Ban, label: 'Cancelled' },
 };
 
-export function StatusPill({
-  status,
-  className,
-}: {
-  status: BookingStatus;
-  className?: string;
-}) {
+export function StatusPill({ status, className }: { status: BookingStatus; className?: string }) {
   const style = STATUS_STYLES[status];
   const Icon = style.icon;
   return (
-    <Badge tone={style.tone} icon={<Icon aria-hidden="true" className="size-3.5" />} className={cn(className)}>
+    <Badge
+      tone={style.tone}
+      icon={<Icon aria-hidden="true" className="size-3.5" />}
+      className={cn(className)}
+    >
       {style.label}
     </Badge>
   );

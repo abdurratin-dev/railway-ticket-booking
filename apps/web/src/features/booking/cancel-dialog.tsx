@@ -40,7 +40,10 @@ export function CancelDialog({
       (error: unknown) =>
         setState({
           phase: 'error',
-          message: error instanceof ApiError ? errorCopy(error.code) : 'Something went wrong. Please try again.',
+          message:
+            error instanceof ApiError
+              ? errorCopy(error.code)
+              : 'Something went wrong. Please try again.',
         }),
     );
   }, [pnr]);
@@ -67,7 +70,9 @@ export function CancelDialog({
       (error: unknown) => {
         setCancelling(false);
         setCancelError(
-          error instanceof ApiError ? errorCopy(error.code) : 'Something went wrong. Please try again.',
+          error instanceof ApiError
+            ? errorCopy(error.code)
+            : 'Something went wrong. Please try again.',
         );
       },
     );
@@ -122,7 +127,10 @@ export function CancelDialog({
             This releases your seats immediately and cannot be undone.
           </p>
 
-          {allowed && estimate !== null && estimate.fee !== null && estimate.refundAmount !== null ? (
+          {allowed &&
+          estimate !== null &&
+          estimate.fee !== null &&
+          estimate.refundAmount !== null ? (
             <div className="rounded-md border border-neutral-200 bg-neutral-50 p-4 text-sm">
               <h3 className="font-semibold text-neutral-800">Refund estimate</h3>
               <dl className="mt-2 space-y-1">

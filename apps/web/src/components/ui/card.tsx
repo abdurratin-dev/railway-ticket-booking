@@ -78,10 +78,7 @@ export function Badge({
 /** Skeleton placeholder (UX-7 §7.1) — decorative, hidden from AT. */
 export function Skeleton({ className }: { className?: string }) {
   return (
-    <div
-      aria-hidden="true"
-      className={cn('animate-pulse rounded-md bg-neutral-200', className)}
-    />
+    <div aria-hidden="true" className={cn('animate-pulse rounded-md bg-neutral-200', className)} />
   );
 }
 

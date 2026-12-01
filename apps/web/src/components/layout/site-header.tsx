@@ -112,10 +112,7 @@ export function SiteHeader() {
       </div>
 
       {menuOpen && (
-        <div
-          id="mobile-menu"
-          className="border-t border-neutral-200 bg-white px-4 py-4 md:hidden"
-        >
+        <div id="mobile-menu" className="border-t border-neutral-200 bg-white px-4 py-4 md:hidden">
           <nav aria-label="Mobile" className="flex flex-col gap-1">
             {links.map((link) => (
               <Link

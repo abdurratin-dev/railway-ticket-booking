@@ -115,10 +115,7 @@ export function SearchResults() {
 
       {editOpen && (
         <Card className="mt-4">
-          <SearchForm
-            initialValues={{ origin, destination, date }}
-            autoFocus
-          />
+          <SearchForm initialValues={{ origin, destination, date }} autoFocus />
         </Card>
       )}
 
@@ -200,10 +197,7 @@ export function SearchResults() {
           <ul className="grid gap-3">
             {state.data.items.map((result) => (
               <li key={result.scheduleId}>
-                <TrainResultCard
-                  result={result}
-                  searchParams={{ origin, destination, date }}
-                />
+                <TrainResultCard result={result} searchParams={{ origin, destination, date }} />
               </li>
             ))}
           </ul>

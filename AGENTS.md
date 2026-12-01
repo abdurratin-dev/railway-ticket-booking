@@ -120,6 +120,9 @@ Full-stack Railway Ticket Booking System.
 
 - Implement only the current phase's tasks. Do not scaffold features, models, or routes "for later".
 - Do not add dependencies without noting them here or in the phase plan.
+  **Noted (frontend phase):** `apps/web` added `zod` (D6), `lucide-react` (icons), and
+  `qrcode.react` (e-ticket QR); dev-only `jsdom` + `@testing-library/{react,dom,jest-dom,user-event}`
+  for component tests (D7). Pinned stack unchanged (see README → Dependencies).
 - Do not invent product decisions (pricing rules, cancellation policy, seat classes, roles). Ask or record in §11.
 - Treat this file as authoritative; when it conflicts with generated code, fix the code.
 

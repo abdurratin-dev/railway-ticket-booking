@@ -89,13 +89,18 @@ export function RegisterForm() {
     signUp({ name: values.name, email: values.email, password: values.password }).then(
       () => {
         setSubmitting(false);
-        toast({ variant: 'success', message: `Welcome, ${values.name.trim()}! Your account is ready.` });
+        toast({
+          variant: 'success',
+          message: `Welcome, ${values.name.trim()}! Your account is ready.`,
+        });
         router.push('/account');
       },
       (error: unknown) => {
         setSubmitting(false);
         setFormError(
-          error instanceof ApiError ? errorCopy(error.code) : 'Something went wrong. Please try again.',
+          error instanceof ApiError
+            ? errorCopy(error.code)
+            : 'Something went wrong. Please try again.',
         );
       },
     );

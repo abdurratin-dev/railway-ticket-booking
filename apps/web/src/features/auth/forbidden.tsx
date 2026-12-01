@@ -12,18 +12,16 @@ import type { UserRole } from '@railway/contracts';
  * clear, explained denial with a way out. Role gating is cosmetic until the
  * backend enforces it server-side (FR-038, ⏳ Q-02/D5).
  */
-export function Forbidden({
-  area,
-  requiredRole,
-}: {
-  area: string;
-  requiredRole: UserRole;
-}) {
+export function Forbidden({ area, requiredRole }: { area: string; requiredRole: UserRole }) {
   const { user, signOut } = useSession();
   const router = useRouter();
 
   const requiredLabel =
-    requiredRole === 'admin' ? 'an administrator' : requiredRole === 'staff' ? 'station staff' : 'a signed-in user';
+    requiredRole === 'admin'
+      ? 'an administrator'
+      : requiredRole === 'staff'
+        ? 'station staff'
+        : 'a signed-in user';
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
@@ -39,16 +37,8 @@ export function Forbidden({
         </p>
 
         <Alert tone="info" title="Demo sign-in" className="mt-4 text-left">
-          {requiredRole === 'admin' ? (
-            <>
-              admin@demo.railway
-            </>
-          ) : (
-            <>
-              staff@demo.railway
-            </>
-          )}{' '}
-          — password <code className="font-mono">demo1234</code>.
+          {requiredRole === 'admin' ? <>admin@demo.railway</> : <>staff@demo.railway</>} — password{' '}
+          <code className="font-mono">demo1234</code>.
         </Alert>
 
         <div className="mt-4 flex flex-col justify-center gap-2 sm:flex-row">

@@ -54,7 +54,9 @@ export function ETicket({ pnr }: { pnr: string }) {
           phase: 'error',
           key: pnr,
           message:
-            error instanceof ApiError ? errorCopy(error.code) : 'Something went wrong. Please try again.',
+            error instanceof ApiError
+              ? errorCopy(error.code)
+              : 'Something went wrong. Please try again.',
         }),
     );
   }, [pnr]);
@@ -118,12 +120,7 @@ export function ETicket({ pnr }: { pnr: string }) {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-6 pb-16 sm:px-6 sm:py-8">
-      <LinkButton
-        href="/account/bookings"
-        variant="ghost"
-        size="sm"
-        className="no-print -ml-3"
-      >
+      <LinkButton href="/account/bookings" variant="ghost" size="sm" className="no-print -ml-3">
         <ArrowLeft aria-hidden="true" className="size-4" />
         My bookings
       </LinkButton>
@@ -143,8 +140,8 @@ export function ETicket({ pnr }: { pnr: string }) {
 
       {booking.status === 'confirmed' && (
         <Alert tone="success" title="Booking confirmed" className="mt-5">
-          Show the QR code below when boarding. Have a photo ID ready for the
-          passenger on each seat.
+          Show the QR code below when boarding. Have a photo ID ready for the passenger on each
+          seat.
         </Alert>
       )}
 
@@ -253,7 +250,10 @@ export function ETicket({ pnr }: { pnr: string }) {
             <h2 className="mt-4 text-sm font-semibold text-neutral-900">Passengers</h2>
             <ul className="mt-1 space-y-1 text-sm text-neutral-800">
               {booking.passengers.map((passenger) => (
-                <li key={`${passenger.coachCode}-${passenger.seat}`} className="flex justify-between gap-3">
+                <li
+                  key={`${passenger.coachCode}-${passenger.seat}`}
+                  className="flex justify-between gap-3"
+                >
                   <span>{passenger.name}</span>
                   <span className="tabular-nums text-neutral-600">
                     {passenger.coachCode}-{passenger.seat}

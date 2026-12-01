@@ -51,7 +51,9 @@ export function VerdictCard({
       className="overflow-hidden rounded-md border border-neutral-200 bg-white shadow-2"
     >
       {/* Banner — full-bleed: icon + 24px word + PNR + time */}
-      <div className={cn('flex flex-wrap items-center gap-x-3 gap-y-1 p-4 text-white', meta.banner)}>
+      <div
+        className={cn('flex flex-wrap items-center gap-x-3 gap-y-1 p-4 text-white', meta.banner)}
+      >
         <Icon aria-hidden="true" className="size-7 shrink-0" />
         <p className="text-2xl font-black tracking-wide">{meta.word}</p>
         <p className="ml-auto font-mono text-lg font-bold tracking-wider">{result.pnr}</p>
@@ -62,7 +64,9 @@ export function VerdictCard({
       </div>
 
       <div className="space-y-4 p-4 sm:p-5">
-        <p className={cn('text-base font-semibold', alarm ? 'text-danger-700' : 'text-neutral-800')}>
+        <p
+          className={cn('text-base font-semibold', alarm ? 'text-danger-700' : 'text-neutral-800')}
+        >
           {result.message}
         </p>
 

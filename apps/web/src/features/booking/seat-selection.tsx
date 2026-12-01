@@ -41,9 +41,7 @@ export function SeatSelection() {
 
   // Stale-by-key derivation (no effect-side loading set — see search-results).
   const state: LoadState =
-    raw.key === queryKey && queryKey !== ''
-      ? raw
-      : { phase: 'loading', key: queryKey };
+    raw.key === queryKey && queryKey !== '' ? raw : { phase: 'loading', key: queryKey };
 
   const load = useCallback(() => {
     if (flow === null) return;
@@ -62,7 +60,9 @@ export function SeatSelection() {
         })),
       (error: unknown) => {
         const message =
-          error instanceof ApiError ? errorCopy(error.code) : 'Something went wrong. Please try again.';
+          error instanceof ApiError
+            ? errorCopy(error.code)
+            : 'Something went wrong. Please try again.';
         setRaw({ phase: 'error', key: queryKey, message });
       },
     );
@@ -255,10 +255,7 @@ export function SeatSelection() {
               {formatCurrency(estimateFare(trip.trainId, seats).amount)}
             </p>
           </div>
-          <Button
-            disabled={noneSelected}
-            onClick={() => router.push('/bookings/passengers')}
-          >
+          <Button disabled={noneSelected} onClick={() => router.push('/bookings/passengers')}>
             Continue
           </Button>
         </div>

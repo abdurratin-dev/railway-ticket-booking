@@ -58,12 +58,12 @@ export function HoldCountdown({
         <Timer aria-hidden="true" className="size-4" />
         Seats held · {formatCountdown(left)} left
       </p>
-      <div
-        aria-hidden="true"
-        className="mt-2 h-1.5 overflow-hidden rounded-full bg-warning-500/20"
-      >
+      <div aria-hidden="true" className="mt-2 h-1.5 overflow-hidden rounded-full bg-warning-500/20">
         <div
-          className={cn('h-full rounded-full transition-[width] duration-1000 ease-linear', urgent ? 'bg-danger-500' : 'bg-warning-500')}
+          className={cn(
+            'h-full rounded-full transition-[width] duration-1000 ease-linear',
+            urgent ? 'bg-danger-500' : 'bg-warning-500',
+          )}
           style={{ width: `${Math.round(ratio * 100)}%` }}
         />
       </div>

@@ -54,7 +54,11 @@ export async function mockRegister(input: {
     DEMO_ACCOUNTS.some((account) => account.email === normalized) ||
     runtimeUsers.some((entry) => entry.user.email === normalized);
   if (exists) {
-    throw new ApiError(ERROR_CODES.DUPLICATE_EMAIL, 'An account with this email already exists.', 409);
+    throw new ApiError(
+      ERROR_CODES.DUPLICATE_EMAIL,
+      'An account with this email already exists.',
+      409,
+    );
   }
 
   const user: UserPublic = {

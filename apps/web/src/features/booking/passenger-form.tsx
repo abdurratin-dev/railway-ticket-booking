@@ -33,8 +33,7 @@ type Errors = Record<string, string | undefined>;
 
 export function PassengerForm() {
   const router = useRouter();
-  const { flow, seats, passengers, pnr, setSeats, setPassengers, completeFlow } =
-    useBookingFlow();
+  const { flow, seats, passengers, pnr, setSeats, setPassengers, completeFlow } = useBookingFlow();
   const { toast } = useToast();
 
   const [names, setNames] = useState<Record<string, string>>(() =>

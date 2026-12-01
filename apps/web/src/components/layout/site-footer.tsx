@@ -18,8 +18,8 @@ export function SiteFooter() {
               RailBook
             </p>
             <p className="mt-2 max-w-sm text-xs text-neutral-600">
-              Railway ticket booking demo. All trains, seats, and bookings are simulated — no
-              real tickets are issued and no real payments are taken.
+              Railway ticket booking demo. All trains, seats, and bookings are simulated — no real
+              tickets are issued and no real payments are taken.
             </p>
           </div>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm">

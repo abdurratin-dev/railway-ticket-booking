@@ -73,11 +73,7 @@ export function Modal({ open, onClose, title, children, footer }: ModalProps) {
 
   return (
     <div className="fixed inset-0 z-40 flex items-end justify-center sm:items-center">
-      <div
-        aria-hidden="true"
-        onClick={onClose}
-        className="absolute inset-0 bg-neutral-900/50"
-      />
+      <div aria-hidden="true" onClick={onClose} className="absolute inset-0 bg-neutral-900/50" />
       <div
         ref={dialogRef}
         role="dialog"

@@ -18,11 +18,7 @@ function DetailsFallback() {
   );
 }
 
-export default async function TrainPage({
-  params,
-}: {
-  params: Promise<{ trainId: string }>;
-}) {
+export default async function TrainPage({ params }: { params: Promise<{ trainId: string }> }) {
   const { trainId } = await params;
   return (
     <Suspense fallback={<DetailsFallback />}>

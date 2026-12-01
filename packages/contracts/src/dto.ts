@@ -12,12 +12,7 @@ export type UserRole = 'customer' | 'staff' | 'admin';
 
 /** Booking state machine (ARC-4 §4.1, ⏳ Q-04). */
 export type BookingStatus =
-  | 'pending'
-  | 'confirming'
-  | 'confirmed'
-  | 'failed'
-  | 'expired'
-  | 'cancelled';
+  'pending' | 'confirming' | 'confirmed' | 'failed' | 'expired' | 'cancelled';
 
 /** Seat states, mirrors BR-003. */
 export type SeatStatus = 'available' | 'held' | 'booked' | 'out_of_service';
@@ -28,11 +23,7 @@ export type PaymentStatus = 'initiated' | 'paid' | 'failed' | 'refunded' | 'refu
 
 /** Staff verification verdicts (API-7 §7.9). */
 export type VerificationVerdict =
-  | 'VALID'
-  | 'INVALID'
-  | 'CANCELLED'
-  | 'NOT_CONFIRMED'
-  | 'TRIP_MISMATCH';
+  'VALID' | 'INVALID' | 'CANCELLED' | 'NOT_CONFIRMED' | 'TRIP_MISMATCH';
 
 /** Schedule operating days (API-3 Schedule schema). */
 export type DayOfWeek = 'MON' | 'TUE' | 'WED' | 'THU' | 'FRI' | 'SAT' | 'SUN';

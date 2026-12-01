@@ -17,15 +17,11 @@ import { formatDate } from '@/lib/format';
 
 function RoleBadge({ role }: { role: UserPublic['role'] }) {
   if (role === 'customer') return null;
-  return (
-    <Badge tone="info">{role === 'staff' ? 'Station staff' : 'Administrator'}</Badge>
-  );
+  return <Badge tone="info">{role === 'staff' ? 'Station staff' : 'Administrator'}</Badge>;
 }
 
 export function AccountHome() {
-  return (
-    <AuthGuard>{(user) => <AccountHomeContent user={user} />}</AuthGuard>
-  );
+  return <AuthGuard>{(user) => <AccountHomeContent user={user} />}</AuthGuard>;
 }
 
 function AccountHomeContent({ user }: { user: UserPublic }) {
@@ -56,8 +52,8 @@ function AccountHomeContent({ user }: { user: UserPublic }) {
       </div>
 
       <Alert tone="info" title="Demo session" className="mt-4">
-        This is a demo account — sign-in state lives only in this browser. No real data is stored
-        on a server.
+        This is a demo account — sign-in state lives only in this browser. No real data is stored on
+        a server.
       </Alert>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -95,7 +91,11 @@ function AccountHomeContent({ user }: { user: UserPublic }) {
               </LinkButton>
             </li>
             <li>
-              <LinkButton href="/account/bookings" variant="secondary" className="w-full justify-start">
+              <LinkButton
+                href="/account/bookings"
+                variant="secondary"
+                className="w-full justify-start"
+              >
                 <Ticket aria-hidden="true" className="size-4" />
                 My bookings
               </LinkButton>

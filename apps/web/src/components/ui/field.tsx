@@ -1,4 +1,9 @@
-import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react';
+import type {
+  InputHTMLAttributes,
+  ReactNode,
+  SelectHTMLAttributes,
+  TextareaHTMLAttributes,
+} from 'react';
 import { cn } from '@/lib/cn';
 
 /**
@@ -25,7 +30,15 @@ interface FieldShellProps {
 }
 
 /** Shared label/error/description wiring for all field types. */
-export function FieldShell({ id, label, error, hint, required, hideLabel, children }: FieldShellProps) {
+export function FieldShell({
+  id,
+  label,
+  error,
+  hint,
+  required,
+  hideLabel,
+  children,
+}: FieldShellProps) {
   const hintId = hint !== undefined ? `${id}-hint` : undefined;
   const errorId = error !== undefined ? `${id}-error` : undefined;
   const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;

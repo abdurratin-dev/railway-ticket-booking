@@ -361,7 +361,9 @@ function buildSeedBookings(): Booking[] {
   const today = todayISO();
   const now = Date.now();
   const iso = (offsetDays: number, hour = 10): string =>
-    new Date(new Date(`${addDaysISO(today, offsetDays)}T${String(hour).padStart(2, '0')}:00:00`).getTime()).toISOString();
+    new Date(
+      new Date(`${addDaysISO(today, offsetDays)}T${String(hour).padStart(2, '0')}:00:00`).getTime(),
+    ).toISOString();
 
   const commonTrain = { id: 'trn_1230', number: '1230', name: 'Express Blue' };
 
@@ -381,10 +383,7 @@ function buildSeedBookings(): Booking[] {
       { coachCode: 'A', seat: '12' },
       { coachCode: 'A', seat: '13' },
     ],
-    passengers: [
-      seedPassenger('Md Rahman', 'A', '12'),
-      seedPassenger('Fatema Akter', 'A', '13'),
-    ],
+    passengers: [seedPassenger('Md Rahman', 'A', '12'), seedPassenger('Fatema Akter', 'A', '13')],
     fare: { amount: 1300, currency: MOCK_CONFIG.currency },
     payment: {
       method: 'simulated_cash',

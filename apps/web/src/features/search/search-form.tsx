@@ -67,7 +67,12 @@ export function SearchForm({ initialValues, autoFocus }: SearchFormProps) {
     setTouched({ origin: true, destination: true, date: true });
     if (Object.keys(found).length > 0) {
       // Focus the first invalid field (AC-004 — no query executed).
-      const first = found.origin !== undefined ? 'origin' : found.destination !== undefined ? 'destination' : 'date';
+      const first =
+        found.origin !== undefined
+          ? 'origin'
+          : found.destination !== undefined
+            ? 'destination'
+            : 'date';
       document.getElementById(`search-${first}`)?.focus();
       return;
     }

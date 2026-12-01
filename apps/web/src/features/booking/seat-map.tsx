@@ -20,7 +20,8 @@ const STATUS_LABEL: Record<SeatStatus, string> = {
 };
 
 const STATUS_CLASSES: Record<SeatStatus, string> = {
-  available: 'border-success-500 bg-white text-neutral-800 hover:border-primary-600 hover:bg-primary-50',
+  available:
+    'border-success-500 bg-white text-neutral-800 hover:border-primary-600 hover:bg-primary-50',
   held: 'border-warning-500 bg-warning-50 text-warning-700',
   booked: 'border-neutral-400 bg-neutral-200 text-neutral-600',
   out_of_service: 'border-neutral-400 bg-seat text-neutral-800',
@@ -54,8 +55,7 @@ export function SeatMap({
   coachClassLabel: (coachCode: string) => string;
 }) {
   const [activeId, setActiveId] = useState<string | null>(null);
-  const active =
-    coaches.find((coach) => coach.coachCode === activeId) ?? coaches[0];
+  const active = coaches.find((coach) => coach.coachCode === activeId) ?? coaches[0];
   const selectedKeys = new Set(selected.map(seatKey));
 
   if (active === undefined) return null;
@@ -69,8 +69,7 @@ export function SeatMap({
     <div>
       <Tabs items={items} activeId={active.coachCode} onChange={setActiveId} ariaLabel="Coaches">
         <p className="mb-3 text-sm text-neutral-600">
-          {active.coachCode} · {coachClassLabel(active.coachCode)} ·{' '}
-          {active.seats.length} seats
+          {active.coachCode} · {coachClassLabel(active.coachCode)} · {active.seats.length} seats
         </p>
 
         <ul className="grid grid-cols-5 gap-2 sm:grid-cols-6 md:grid-cols-8">

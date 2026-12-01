@@ -103,9 +103,7 @@ function weekdayOf(date: string): DayOfWeek {
 }
 
 function routeRunsOn(route: RouteTemplate, date: string): boolean {
-  return (
-    route.days.includes(weekdayOf(date)) && date >= route.activeFrom && date <= route.activeTo
-  );
+  return route.days.includes(weekdayOf(date)) && date >= route.activeFrom && date <= route.activeTo;
 }
 
 /** Locate origin→destination within a route; null when not served. */
@@ -251,10 +249,7 @@ export async function searchTrains(params: SearchParams): Promise<Paginated<Sear
     throw new ApiError(ERROR_CODES.VALIDATION_ERROR, 'Origin and destination are required.');
   }
   if (origin === destination) {
-    throw new ApiError(
-      ERROR_CODES.VALIDATION_ERROR,
-      'Origin and destination must be different.',
-    );
+    throw new ApiError(ERROR_CODES.VALIDATION_ERROR, 'Origin and destination must be different.');
   }
   if (isPastDate(date)) {
     // AC-003 — normally rejected client-side before any request.
@@ -325,9 +320,7 @@ export async function getSearchResult(
   await delay();
   const train = findTrain(trainId);
   if (!train) throw new ApiError(ERROR_CODES.TRAIN_NOT_FOUND, 'Train not found.', 404);
-  const route = routesForTrain(trainId).find(
-    (r) => segmentOf(r, origin, destination) !== null,
-  );
+  const route = routesForTrain(trainId).find((r) => segmentOf(r, origin, destination) !== null);
   if (!route) {
     throw new ApiError(ERROR_CODES.INVALID_ROUTE, 'This train does not serve that route.', 422);
   }
@@ -352,7 +345,11 @@ export async function getAvailability(params: {
     (r) => routeRunsOn(r, params.date) && segmentOf(r, params.origin, params.destination) !== null,
   );
   if (!route) {
-    throw new ApiError(ERROR_CODES.SCHEDULE_NOT_FOUND, 'No train on this route for that date.', 404);
+    throw new ApiError(
+      ERROR_CODES.SCHEDULE_NOT_FOUND,
+      'No train on this route for that date.',
+      404,
+    );
   }
 
   return buildAvailability(
@@ -397,10 +394,7 @@ export async function createBooking(input: CreateBookingInput): Promise<Booking>
     throw new ApiError(ERROR_CODES.VALIDATION_ERROR, 'Each seat may be selected only once.');
   }
   if (passengers.length !== seats.length) {
-    throw new ApiError(
-      ERROR_CODES.VALIDATION_ERROR,
-      'Each seat needs one passenger name.',
-    );
+    throw new ApiError(ERROR_CODES.VALIDATION_ERROR, 'Each seat needs one passenger name.');
   }
 
   // Atomic re-check (BR-006/AC-008): the race-lost seat fails its first claim.
@@ -534,7 +528,9 @@ export async function listOwnBookings(ownerId: string): Promise<BookingSummary[]
 
 export async function listAllBookings(): Promise<BookingSummary[]> {
   await delay();
-  return bookings().map(toSummary).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  return bookings()
+    .map(toSummary)
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
 /* ------------------------------------------------------------------ */
@@ -557,9 +553,7 @@ export async function estimateCancellation(pnr: string): Promise<CancellationEst
 
   // ⏳ Q-17 (refund policy) — illustrative cutoff/fee until decided.
   const departure = new Date(`${b.journey.date}T${b.journey.departureTime}:00`);
-  const cutoff = new Date(
-    departure.getTime() - MOCK_CONFIG.cancellationCutoffHours * 3_600_000,
-  );
+  const cutoff = new Date(departure.getTime() - MOCK_CONFIG.cancellationCutoffHours * 3_600_000);
   if (Date.now() > cutoff.getTime()) {
     return {
       allowed: false,
@@ -582,7 +576,10 @@ export async function estimateCancellation(pnr: string): Promise<CancellationEst
 export async function cancelBooking(
   pnr: string,
   reason?: string,
-): Promise<{ booking: Booking; refund: { amount: number; currency: string; method: string; status: string } }> {
+): Promise<{
+  booking: Booking;
+  refund: { amount: number; currency: string; method: string; status: string };
+}> {
   const estimate = await estimateCancellation(pnr);
   if (!estimate.allowed) {
     throw new ApiError(
@@ -613,5 +610,3 @@ export async function cancelBooking(
     },
   };
 }
-
-

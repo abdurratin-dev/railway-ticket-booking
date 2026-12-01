@@ -60,7 +60,9 @@ function BookingHistoryContent({ user }: { user: UserPublic }) {
           phase: 'error',
           key: queryKey,
           message:
-            error instanceof ApiError ? errorCopy(error.code) : 'Something went wrong. Please try again.',
+            error instanceof ApiError
+              ? errorCopy(error.code)
+              : 'Something went wrong. Please try again.',
         }),
     );
   }, [user.id, queryKey]);
@@ -151,10 +153,10 @@ function BookingHistoryContent({ user }: { user: UserPublic }) {
         {state.phase === 'ready' && rows.length === 0 && state.rows.length > 0 && (
           <Card className="text-center">
             <Inbox aria-hidden="true" className="mx-auto size-10 text-neutral-400" />
-            <h2 className="mt-3 text-base font-semibold text-neutral-900">Nothing matches this filter</h2>
-            <p className="mt-1 text-sm text-neutral-600">
-              No bookings with the status you picked.
-            </p>
+            <h2 className="mt-3 text-base font-semibold text-neutral-900">
+              Nothing matches this filter
+            </h2>
+            <p className="mt-1 text-sm text-neutral-600">No bookings with the status you picked.</p>
             <div className="mt-4 flex justify-center">
               <Button variant="secondary" onClick={() => setFilter('all')}>
                 Show all bookings

@@ -31,9 +31,7 @@ export function FareSummary({
             <span>
               {item.quantity} × {item.label} @ {formatCurrency(item.unitAmount)}
             </span>
-            <span className="tabular-nums text-neutral-800">
-              {formatCurrency(item.total)}
-            </span>
+            <span className="tabular-nums text-neutral-800">{formatCurrency(item.total)}</span>
           </li>
         ))}
         {items.length === 0 && <li>No seats selected yet</li>}

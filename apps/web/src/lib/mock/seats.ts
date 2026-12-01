@@ -1,4 +1,10 @@
-import type { Availability, AvailabilityCoach, AvailabilitySeat, SeatRef, SeatStatus } from '@railway/contracts';
+import type {
+  Availability,
+  AvailabilityCoach,
+  AvailabilitySeat,
+  SeatRef,
+  SeatStatus,
+} from '@railway/contracts';
 import { MOCK_CONFIG } from './config';
 
 /**
@@ -31,7 +37,12 @@ export const RACE_LOST_SEAT: SeatRef = { coachCode: 'B', seat: '7' };
 /** Seats claimed during the session (race-lost demo + post-failure state). */
 const claimedSeats = new Set<string>();
 
-export function isSeatClaimed(trainId: string, date: string, coachCode: string, seat: string): boolean {
+export function isSeatClaimed(
+  trainId: string,
+  date: string,
+  coachCode: string,
+  seat: string,
+): boolean {
   return claimedSeats.has(seatKey(trainId, date, coachCode, seat));
 }
 
@@ -45,7 +56,12 @@ export function resetClaimedSeats(): void {
 }
 
 /** Distribution: 55% free · 25% booked · 12% held · 8% out of service (BR-003). */
-export function seatStatus(trainId: string, date: string, coachCode: string, seat: string): SeatStatus {
+export function seatStatus(
+  trainId: string,
+  date: string,
+  coachCode: string,
+  seat: string,
+): SeatStatus {
   if (isSeatClaimed(trainId, date, coachCode, seat)) return 'booked';
   const pct = fnv1a(seatKey(trainId, date, coachCode, seat)) % 100;
   if (pct < 55) return 'available';
@@ -101,7 +117,11 @@ export function buildAvailability(
 }
 
 /** Total selectable seats across the train (search card availability). */
-export function countAvailableSeats(trainId: string, date: string, seatCounts: ReadonlyArray<{ coachCode: string; seatCount: number }>): number {
+export function countAvailableSeats(
+  trainId: string,
+  date: string,
+  seatCounts: ReadonlyArray<{ coachCode: string; seatCount: number }>,
+): number {
   let total = 0;
   for (const coach of seatCounts) {
     for (const seat of seatNumbers(coach.seatCount)) {

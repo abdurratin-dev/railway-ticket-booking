@@ -138,11 +138,7 @@ export function TrainDetails({ trainId }: { trainId: string }) {
           </p>
           <h1 className="text-xl font-bold text-neutral-900 sm:text-2xl">{train.name}</h1>
         </div>
-        {hasTripContext && (
-          <Badge tone="success">
-            {result.seatsAvailable} seats available
-          </Badge>
-        )}
+        {hasTripContext && <Badge tone="success">{result.seatsAvailable} seats available</Badge>}
       </div>
 
       <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-neutral-600">
@@ -157,8 +153,8 @@ export function TrainDetails({ trainId }: { trainId: string }) {
 
       {hasTripContext && (
         <p className="mt-4 rounded-md border border-primary-600/30 bg-primary-50 p-4 text-sm font-semibold text-primary-600">
-          {stationLabel(origin)} dep {formatTime(result.departureTime)} → {stationLabel(destination)}{' '}
-          arr {formatTime(result.arrivalTime)}
+          {stationLabel(origin)} dep {formatTime(result.departureTime)} →{' '}
+          {stationLabel(destination)} arr {formatTime(result.arrivalTime)}
           {result.dayOffset > 0 ? ` (+${result.dayOffset} day)` : ''} · {formatDate(date)} ·{' '}
           {formatDuration(result.durationMinutes)}
         </p>
@@ -178,7 +174,10 @@ export function TrainDetails({ trainId }: { trainId: string }) {
               const isOrigin = hasTripContext && stop.stationCode === origin;
               const isDestination = hasTripContext && stop.stationCode === destination;
               return (
-                <li key={`${stop.stationCode}-${index}`} className="relative flex gap-4 pb-6 last:pb-0">
+                <li
+                  key={`${stop.stationCode}-${index}`}
+                  className="relative flex gap-4 pb-6 last:pb-0"
+                >
                   {/* Timeline rail */}
                   {!isLast && (
                     <span
@@ -207,23 +206,26 @@ export function TrainDetails({ trainId }: { trainId: string }) {
                       >
                         {station ? `${station.name} (${station.code})` : stop.stationCode}
                         {isOrigin && <span className="ml-2 text-xs font-normal">boarding</span>}
-                        {isDestination && <span className="ml-2 text-xs font-normal">alighting</span>}
+                        {isDestination && (
+                          <span className="ml-2 text-xs font-normal">alighting</span>
+                        )}
                       </p>
                       {stop.arrivalTime !== undefined && (
                         <p className="text-sm text-neutral-600 tabular-nums">
                           <MapPin aria-hidden="true" className="mr-1 inline size-3.5" />
                           Arrives {formatTime(stop.arrivalTime)}
                           {stop.dayOffset > 0 && (
-                            <span className="ml-1 text-warning-700">
-                              (+{stop.dayOffset} day)
-                            </span>
+                            <span className="ml-1 text-warning-700">(+{stop.dayOffset} day)</span>
                           )}
                         </p>
                       )}
                     </div>
                     {(!isLast || stop.arrivalTime === undefined) && (
                       <p className="text-sm font-semibold text-neutral-800 tabular-nums">
-                        <Clock aria-hidden="true" className="mr-1 inline size-3.5 text-neutral-400" />
+                        <Clock
+                          aria-hidden="true"
+                          className="mr-1 inline size-3.5 text-neutral-400"
+                        />
                         Dep {formatTime(stop.departureTime)}
                       </p>
                     )}
@@ -258,7 +260,10 @@ export function TrainDetails({ trainId }: { trainId: string }) {
       </section>
 
       {/* CTA */}
-      <div className="sticky bottom-0 mt-8 border-t border-neutral-200 bg-white/95 py-4 backdrop-blur" id="select">
+      <div
+        className="sticky bottom-0 mt-8 border-t border-neutral-200 bg-white/95 py-4 backdrop-blur"
+        id="select"
+      >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-neutral-600">
             {hasTripContext

@@ -22,11 +22,17 @@ Demo full-stack railway ticket booking platform.
 │   │   │   ├── middleware/   error envelope (404 + central error handler)
 │   │   │   └── routes/       health.ts
 │   │   └── tests/            Vitest + Supertest integration tests
-│   └── web/                  Next.js App Router
-│       ├── src/app/          layout.tsx, page.tsx, globals.css (Tailwind entry)
-│       └── src/lib/          app constants (+ tests)
+│   └── web/                  Next.js App Router (UI, mock data only)
+│       ├── src/app/          routes: / · /search · /trains/[trainId] ·
+│       │                     /bookings/{seats,passengers,summary,[pnr]} ·
+│       │                     /login · /register · /account(/bookings) ·
+│       │                     /admin · /staff/verify
+│       ├── src/features/      search · booking · auth · account · admin · staff
+│       ├── src/components/    ui/ primitives + layout/ (header, footer)
+│       ├── src/lib/           format, session, booking-flow, mock API, stores
+│       └── src/test/          vitest setup (jsdom + Testing Library)
 ├── packages/
-│   └── contracts/            @railway/contracts — shared error codes/constants (TS source)
+│   └── contracts/            @railway/contracts — shared DTOs/Zod schemas (TS source)
 ├── docs/                     01-requirements · 02-architecture · 04-api · 05-ui-ux · adr/
 ├── AGENTS.md                 engineering rules & decision log (§11)
 ├── tsconfig.base.json        strict TypeScript shared by all workspaces
@@ -67,6 +73,33 @@ Open <http://localhost:3000>. Health check: <http://localhost:8080/health>.
 
 Run a single workspace: `npm run <script> -w apps/api` (e.g. `npm run test -w apps/api`).
 
+## Frontend status & demo data
+
+The web app is a complete, responsive UI with **client-side mock data only** — no Next.js API
+routes pretend to be the Express backend (the real API is a later phase):
+
+- **Booking flow:** search → results → train details → seats → passengers → pay → e-ticket, plus
+  cancellation with a refund estimate.
+- **Auth:** `/login` and `/register` (browser-local session in `localStorage`) → `/account` and
+  `/account/bookings`; `/admin` and `/staff/verify` are role-gated with full 403 pages
+  (cosmetic gating until the backend enforces it).
+- **Mock layers:** `apps/web/src/lib/mock/` — trains/seat data, auth, bookings, admin stats,
+  ticket verification. Provisional product values are flagged (⏳ Q-nn) in `MOCK_CONFIG`.
+
+**Demo accounts** (password `demo1234`): `customer@demo.railway`, `staff@demo.railway`,
+`admin@demo.railway`.
+
+**Handy verification PNRs:** `XR7K2M9Q` (VALID), `AB3P9L2X` (CANCELLED), `PNR7P3ND` (pending),
+`M15CH123` (different trip), `OFFLINE01` (network error), anything else well-formed → INVALID.
+Selecting coach **B seat 7** once per session triggers the seat-race (409) demo.
+
+## Dependencies (added by the frontend phase — noted per AGENTS.md §10)
+
+| Where                       | Runtime                                                                                 | Development                                                              |
+| --------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `apps/web`                  | `zod`, `lucide-react`, `qrcode.react`                                                   | `jsdom`, `@testing-library/{react,dom,jest-dom,user-event}`              |
+| (already pinned in Phase 0) | `next`, `react`, `tailwindcss`, `express`, `vitest`, `supertest`, `tsx`, `concurrently` | `typescript`, `eslint` 9 flat config, `prettier`, `@tailwindcss/postcss` |
+
 ## Environment variables
 
 Examples live next to each app — copy them and adjust; real `.env*` files are git-ignored (AGENTS.md §9):
@@ -102,4 +135,11 @@ Unversioned infrastructure endpoint (not part of the business API in `docs/04-ap
 
 ## Status
 
-Phase 0 complete: scaffold, tooling, health check, error envelope — no business features (AGENTS.md §10). Next: Phase 1 (catalog + search) per `docs/01-requirements/07-mvp-scope.md`.
+- **Phase 0 complete:** monorepo scaffold, tooling, health check, error envelope (ADR-0001).
+- **Documentation complete:** `docs/` — requirements, architecture (21 diagrams), API
+  (`openapi.yaml`, 37 paths), UI/UX (wireframes, states, accessibility).
+- **Frontend (current phase) complete:** all 14 routes implemented as a responsive, accessible
+  UI on mock data — typecheck, lint, 25 component tests, Prettier and `next build` all green;
+  Lighthouse a11y/best-practices/SEO at 1.0 on the audited pages.
+- **Next:** backend phase (Express + MongoDB) per `docs/04-api/`, then wiring the web app to
+  real endpoints. Open product decisions remain logged in `AGENTS.md` §11 (⏳).
