@@ -23,10 +23,17 @@ const SORTS = [
 
 type SortValue = (typeof SORTS)[number]['value'];
 
+const SORT_VALUES: readonly string[] = SORTS.map((option) => option.value);
+
+/** Values only come from our own <option> list; guard instead of asserting. */
+function isSortValue(value: string): value is SortValue {
+  return SORT_VALUES.includes(value);
+}
+
 type LoadState =
-  | { phase: 'loading' }
-  | { phase: 'error'; message: string }
-  | { phase: 'ready'; data: Paginated<SearchResult> };
+  | { phase: 'loading'; key: string }
+  | { phase: 'error'; key: string; message: string }
+  | { phase: 'ready'; key: string; data: Paginated<SearchResult> };
 
 export function SearchResults() {
   const router = useRouter();
@@ -36,24 +43,37 @@ export function SearchResults() {
   const date = params.get('date') ?? '';
 
   const [sort, setSort] = useState<SortValue>('departure_asc');
-  const [state, setState] = useState<LoadState>({ phase: 'loading' });
   const [editOpen, setEditOpen] = useState(false);
 
-  const runSearch = useCallback(async () => {
-    setState({ phase: 'loading' });
-    try {
-      const data = await searchTrains({ origin, destination, date, sort });
-      setState({ phase: 'ready', data });
-    } catch (error) {
-      const message =
-        error instanceof ApiError ? errorCopy(error.code) : 'Something went wrong. Please try again.';
-      setState({ phase: 'error', message });
-    }
-  }, [origin, destination, date, sort]);
+  const queryKey = `${origin}|${destination}|${date}|${sort}`;
+  const [raw, setRaw] = useState<LoadState>({ phase: 'loading', key: '' });
+
+  // Results for a previous query are stale — show loading until the current
+  // key's data arrives (derived during render, no effect-side setState).
+  const state: LoadState = raw.key === queryKey ? raw : { phase: 'loading', key: queryKey };
+
+  const runSearch = useCallback(() => {
+    searchTrains({ origin, destination, date, sort }).then(
+      (data) => setRaw({ phase: 'ready', key: queryKey, data }),
+      (error: unknown) => {
+        const message =
+          error instanceof ApiError
+            ? errorCopy(error.code)
+            : 'Something went wrong. Please try again.';
+        setRaw({ phase: 'error', key: queryKey, message });
+      },
+    );
+  }, [origin, destination, date, sort, queryKey]);
 
   useEffect(() => {
-    void runSearch();
+    runSearch();
   }, [runSearch]);
+
+  // Retry from the error UI (event handler — loading can be set synchronously).
+  const retry = () => {
+    setRaw({ phase: 'loading', key: queryKey });
+    void runSearch();
+  };
 
   // Missing params (direct URL visit) — send the user back to search (AC-004).
   if (origin === '' || destination === '' || date === '') {
@@ -96,7 +116,6 @@ export function SearchResults() {
       {editOpen && (
         <Card className="mt-4">
           <SearchForm
-            variant="card"
             initialValues={{ origin, destination, date }}
             autoFocus
           />
@@ -110,7 +129,10 @@ export function SearchResults() {
             id="search-sort"
             label="Sort by"
             value={sort}
-            onChange={(event) => setSort(event.target.value as SortValue)}
+            onChange={(event) => {
+              const next = event.target.value;
+              if (isSortValue(next)) setSort(next);
+            }}
           >
             {SORTS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -146,7 +168,7 @@ export function SearchResults() {
           <Alert tone="danger" title="Search failed" role="alert">
             <p>{state.message}</p>
             <div className="mt-3">
-              <Button variant="secondary" onClick={() => void runSearch()}>
+              <Button variant="secondary" onClick={retry}>
                 <RefreshCw aria-hidden="true" className="size-4" />
                 Try again
               </Button>

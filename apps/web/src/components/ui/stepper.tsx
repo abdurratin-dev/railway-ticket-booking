@@ -39,7 +39,7 @@ export function Stepper({
                 aria-hidden="true"
                 className={cn(
                   'flex size-6 items-center justify-center rounded-full text-[11px] font-bold sm:size-7',
-                  state === 'complete' && 'bg-success-600 text-white',
+                  state === 'complete' && 'bg-success-700 text-white',
                   state === 'current' && 'bg-primary-600 text-white',
                   state === 'upcoming' && 'bg-neutral-200 text-neutral-600',
                 )}
@@ -50,7 +50,7 @@ export function Stepper({
                 className={cn(
                   'font-semibold',
                   state === 'current' && 'text-primary-600',
-                  state === 'complete' && 'text-success-600',
+                  state === 'complete' && 'text-success-700',
                   state === 'upcoming' && 'text-neutral-600',
                 )}
               >

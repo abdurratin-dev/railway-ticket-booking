@@ -19,8 +19,6 @@ import { cn } from '@/lib/cn';
 
 export interface SearchFormProps {
   initialValues?: Partial<SearchQueryInput>;
-  /** `hero` = dark hero variant; `card` = plain white card (search page). */
-  variant?: 'hero' | 'card';
   autoFocus?: boolean;
 }
 
@@ -39,7 +37,7 @@ function validate(values: SearchQueryInput): FormErrors {
   return errors;
 }
 
-export function SearchForm({ initialValues, variant = 'hero', autoFocus }: SearchFormProps) {
+export function SearchForm({ initialValues, autoFocus }: SearchFormProps) {
   const router = useRouter();
   const [origin, setOrigin] = useState(initialValues?.origin ?? '');
   const [destination, setDestination] = useState(initialValues?.destination ?? '');
@@ -87,8 +85,6 @@ export function SearchForm({ initialValues, variant = 'hero', autoFocus }: Searc
     revalidate({ origin: destination, destination: origin });
   };
 
-  const isHero = variant === 'hero';
-
   return (
     <form onSubmit={onSubmit} noValidate className="w-full">
       <div
@@ -122,16 +118,12 @@ export function SearchForm({ initialValues, variant = 'hero', autoFocus }: Searc
         </div>
 
         <div className="flex justify-center lg:pb-1">
+          {/* Always on the white form card, so light styling regardless of hero. */}
           <button
             type="button"
             onClick={swap}
             aria-label="Swap origin and destination"
-            className={cn(
-              'flex size-11 items-center justify-center rounded-md border transition-colors duration-150 ease-rail',
-              isHero
-                ? 'border-white/30 bg-white/10 text-white hover:bg-white/20'
-                : 'border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-100',
-            )}
+            className="flex size-11 items-center justify-center rounded-md border border-neutral-200 bg-white text-neutral-600 transition-colors duration-150 ease-rail hover:bg-neutral-100 hover:text-primary-600"
           >
             <ArrowLeftRight aria-hidden="true" className="size-5" />
           </button>

@@ -7,7 +7,7 @@ import { cn } from '@/lib/cn';
  */
 
 const FIELD_BASE =
-  'w-full rounded-md border bg-white px-3 text-sm text-neutral-800 placeholder:text-neutral-400 transition-colors duration-150 ease-rail focus:border-primary-600 disabled:bg-neutral-100 disabled:text-neutral-400';
+  'w-full rounded-md border bg-white px-3 text-sm text-neutral-800 placeholder:text-neutral-500 transition-colors duration-150 ease-rail focus:border-primary-600 disabled:bg-neutral-100 disabled:text-neutral-400';
 
 const FIELD_STATE = {
   idle: 'border-neutral-200',

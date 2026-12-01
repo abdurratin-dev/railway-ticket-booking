@@ -43,7 +43,7 @@ export function SiteFooter() {
             </Link>
           </nav>
         </div>
-        <p className="mt-6 border-t border-neutral-200 pt-4 text-xs text-neutral-400">
+        <p className="mt-6 border-t border-neutral-200 pt-4 text-xs text-neutral-600">
           © {new Date().getFullYear()} RailBook demo · Payments simulated (SSLCOMMERZ sandbox
           planned ⏳)
         </p>

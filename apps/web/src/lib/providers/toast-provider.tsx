@@ -65,20 +65,14 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={value}>
       {children}
-      <div
-        className="pointer-events-none fixed inset-x-0 top-4 z-50 flex flex-col items-center gap-2 px-4 sm:left-auto sm:right-4 sm:items-end sm:px-0"
-        aria-live="polite"
-        aria-label="Notifications"
-      >
+      {/* Visual containers only: each toast carries its own role="status"/"alert"
+          live region, and generic divs may not be named (axe aria-prohibited-attr). */}
+      <div className="pointer-events-none fixed inset-x-0 top-4 z-50 flex flex-col items-center gap-2 px-4 sm:left-auto sm:right-4 sm:items-end sm:px-0">
         {notices.map((item) => (
           <ToastCard key={item.id} item={item} onDismiss={dismiss} />
         ))}
       </div>
-      <div
-        className="pointer-events-none fixed inset-x-0 top-4 z-50 flex flex-col items-center gap-2 px-4 sm:left-auto sm:right-4 sm:items-end sm:px-0"
-        aria-live="assertive"
-        aria-label="Error notifications"
-      >
+      <div className="pointer-events-none fixed inset-x-0 top-4 z-50 flex flex-col items-center gap-2 px-4 sm:left-auto sm:right-4 sm:items-end sm:px-0">
         {errors.map((item) => (
           <ToastCard key={item.id} item={item} onDismiss={dismiss} />
         ))}
@@ -141,7 +135,7 @@ function ToastCard({ item, onDismiss }: { item: ToastItem; onDismiss: (id: numbe
         type="button"
         onClick={() => onDismiss(item.id)}
         aria-label="Dismiss notification"
-        className="rounded-sm p-1 text-neutral-400 hover:text-neutral-800"
+        className="rounded-sm p-1 text-neutral-600 hover:text-neutral-900"
       >
         <X aria-hidden="true" className="size-4" />
       </button>

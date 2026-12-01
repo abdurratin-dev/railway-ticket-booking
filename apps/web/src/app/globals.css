@@ -20,23 +20,30 @@
   --color-neutral-100: #f1f5f9;
   --color-neutral-200: #e2e8f0;
   --color-neutral-400: #94a3b8;
+  --color-neutral-500: #64748b;
   --color-neutral-600: #475569;
   --color-neutral-800: #1e293b;
   --color-neutral-900: #0f172a;
 
-  /* Semantic / status — map 1:1 to booking states (UX-1 §1.2) */
+  /* Semantic / status — map 1:1 to booking states (UX-1 §1.2).
+     -50 = tinted background, -600 = icons/borders, -700 = text on tint
+     (AA contrast on the -50 tints; UX-8 A-12). */
   --color-success-50: #ecfdf5;
   --color-success-500: #10b981;
   --color-success-600: #059669;
+  --color-success-700: #047857;
   --color-warning-50: #fffbeb;
   --color-warning-500: #f59e0b;
   --color-warning-600: #d97706;
+  --color-warning-700: #b45309;
   --color-danger-50: #fef2f2;
   --color-danger-500: #ef4444;
   --color-danger-600: #dc2626;
+  --color-danger-700: #b91c1c;
   --color-info-50: #f0f9ff;
   --color-info-500: #0ea5e9;
   --color-info-600: #0284c7;
+  --color-info-700: #0369a1;
   --color-seat: #cbd5e1; /* out_of_service (UX-1 §1.2) */
 
   /* Radius (UX-1 §1.5) */

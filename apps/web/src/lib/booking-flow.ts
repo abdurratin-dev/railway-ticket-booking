@@ -72,6 +72,22 @@ const MAX_SEATS = MOCK_CONFIG.maxSeatsPerBooking;
 
 /* Actions — pure decisions computed from current state, then committed. */
 
+/** Structural equality for the passenger list (order matters: seat order). */
+export function passengersEqual(
+  a: ReadonlyArray<Passenger>,
+  b: ReadonlyArray<Passenger>,
+): boolean {
+  return (
+    a.length === b.length &&
+    a.every(
+      (passenger, index) =>
+        passenger.name === b[index]?.name &&
+        passenger.coachCode === b[index]?.coachCode &&
+        passenger.seat === b[index]?.seat,
+    )
+  );
+}
+
 export function startFlow(flow: FlowTrip): void {
   flowStore.set({ flow, seats: [], passengers: [], pnr: null });
 }
@@ -84,16 +100,25 @@ export function toggleSeat(seat: SeatRef): { ok: boolean; reason?: 'limit' } {
   const current = flowStore.get();
   const key = (s: SeatRef) => `${s.coachCode}-${s.seat}`;
   if (current.seats.some((s) => key(s) === key(seat))) {
-    flowStore.set({ ...current, seats: current.seats.filter((s) => key(s) !== key(seat)) });
+    // Order changed → a previously created pending booking no longer matches.
+    flowStore.set({
+      ...current,
+      seats: current.seats.filter((s) => key(s) !== key(seat)),
+      pnr: null,
+    });
     return { ok: true };
   }
   if (current.seats.length >= MAX_SEATS) return { ok: false, reason: 'limit' };
-  flowStore.set({ ...current, seats: [...current.seats, seat] });
+  flowStore.set({ ...current, seats: [...current.seats, seat], pnr: null });
   return { ok: true };
 }
 
 export function setPassengers(passengers: Passenger[]): void {
-  flowStore.set({ ...flowStore.get(), passengers });
+  const current = flowStore.get();
+  // Editing the order invalidates a pending booking (the wire "Continue →
+  // POST /bookings" would otherwise reuse a stale PNR).
+  const pnr = passengersEqual(current.passengers, passengers) ? current.pnr : null;
+  flowStore.set({ ...current, passengers, pnr });
 }
 
 /** Record the confirmed PNR; the flow is kept for the confirmation page. */

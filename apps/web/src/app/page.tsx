@@ -57,7 +57,7 @@ export default function HomePage() {
                 >
                   {route.origin} <ArrowRight aria-hidden="true" className="size-3.5" />{' '}
                   {route.destination}
-                  <span className="font-normal text-neutral-400">{formatDateShort(date)}</span>
+                  <span className="font-normal text-neutral-600">{formatDateShort(date)}</span>
                 </Link>
               </li>
             ))}
@@ -77,7 +77,7 @@ export default function HomePage() {
                     <step.icon aria-hidden="true" className="size-5" />
                   </span>
                   <p className="mt-3 flex items-center gap-2 font-semibold text-neutral-900">
-                    <span aria-hidden="true" className="text-sm text-neutral-400">
+                    <span aria-hidden="true" className="text-sm text-neutral-600">
                       {index + 1}.
                     </span>
                     {step.title}

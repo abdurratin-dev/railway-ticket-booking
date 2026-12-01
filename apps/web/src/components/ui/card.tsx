@@ -36,13 +36,14 @@ export function CardTitle({
 
 type Tone = 'neutral' | 'success' | 'warning' | 'danger' | 'info' | 'primary';
 
+/** Status pill (UX-1 §1.6): -700 text on -50 tint = AA contrast (UX-8 A-12). */
 const BADGE_TONES: Record<Tone, string> = {
   neutral: 'bg-neutral-100 text-neutral-800',
-  success: 'bg-success-50 text-success-600',
-  warning: 'bg-warning-50 text-warning-600',
-  danger: 'bg-danger-50 text-danger-600',
-  info: 'bg-info-50 text-info-600',
-  primary: 'bg-primary-50 text-primary-600',
+  success: 'bg-success-50 text-success-700',
+  warning: 'bg-warning-50 text-warning-700',
+  danger: 'bg-danger-50 text-danger-700',
+  info: 'bg-info-50 text-info-700',
+  primary: 'bg-primary-50 text-primary-700',
 };
 
 /**
@@ -100,11 +101,11 @@ export function Alert({
 }) {
   const tones: Record<Tone, string> = {
     neutral: 'border-neutral-200 bg-neutral-100 text-neutral-800',
-    success: 'border-success-600/30 bg-success-50 text-success-600',
-    warning: 'border-warning-600/30 bg-warning-50 text-warning-600',
-    danger: 'border-danger-600/30 bg-danger-50 text-danger-600',
-    info: 'border-info-600/30 bg-info-50 text-info-600',
-    primary: 'border-primary-600/30 bg-primary-50 text-primary-600',
+    success: 'border-success-600/30 bg-success-50 text-success-700',
+    warning: 'border-warning-600/30 bg-warning-50 text-warning-700',
+    danger: 'border-danger-600/30 bg-danger-50 text-danger-700',
+    info: 'border-info-600/30 bg-info-50 text-info-700',
+    primary: 'border-primary-600/30 bg-primary-50 text-primary-700',
   };
   return (
     <div

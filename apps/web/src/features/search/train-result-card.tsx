@@ -59,14 +59,14 @@ export function TrainResultCard({
             {formatTime(result.arrivalTime)}
           </p>
           {result.dayOffset > 0 && (
-            <span className="rounded-full bg-warning-50 px-2 py-0.5 text-xs font-semibold text-warning-600">
+            <span className="rounded-full bg-warning-50 px-2 py-0.5 text-xs font-semibold text-warning-700">
               +{result.dayOffset} day
             </span>
           )}
         </div>
 
         <p className="text-sm text-neutral-600">{originStation}</p>
-        <p className="text-center text-xs text-neutral-400">
+        <p className="text-center text-xs text-neutral-600">
           {result.stopsTouched === 0 ? 'Direct' : `${result.stopsTouched} stop${result.stopsTouched > 1 ? 's' : ''}`}
         </p>
         <p className="text-right text-sm text-neutral-600">{destinationStation}</p>

@@ -20,9 +20,9 @@ import { startFlow } from '@/lib/booking-flow';
  */
 
 type LoadState =
-  | { phase: 'loading' }
-  | { phase: 'error'; message: string }
-  | { phase: 'ready'; train: TrainSummary; schedule: Schedule; result: SearchResult };
+  | { phase: 'loading'; key: string }
+  | { phase: 'error'; key: string; message: string }
+  | { phase: 'ready'; key: string; train: TrainSummary; schedule: Schedule; result: SearchResult };
 
 export function TrainDetails({ trainId }: { trainId: string }) {
   const router = useRouter();
@@ -30,30 +30,49 @@ export function TrainDetails({ trainId }: { trainId: string }) {
   const origin = params.get('origin') ?? '';
   const destination = params.get('destination') ?? '';
   const date = params.get('date') ?? '';
-  const [state, setState] = useState<LoadState>({ phase: 'loading' });
 
-  const load = useCallback(async () => {
-    setState({ phase: 'loading' });
-    try {
-      const [train, schedule] = await Promise.all([getTrain(trainId), getSchedule(trainId)]);
-      if (origin === '' || destination === '' || date === '') {
-        setState({ phase: 'ready', train, schedule, result: buildStubResult(train) });
-        return;
-      }
-      const result = await getSearchResult(trainId, origin, destination, date);
-      setState({ phase: 'ready', train, schedule, result });
-    } catch (error) {
-      const message =
-        error instanceof ApiError
-          ? errorCopy(error.code)
-          : 'Something went wrong. Please try again.';
-      setState({ phase: 'error', message });
-    }
-  }, [trainId, origin, destination, date]);
+  const queryKey = `${trainId}|${origin}|${destination}|${date}`;
+  const [raw, setRaw] = useState<LoadState>({ phase: 'loading', key: '' });
+
+  // Data for a previous train/route is stale — show loading until the
+  // current key arrives (derived during render, no effect-side setState).
+  const state: LoadState = raw.key === queryKey ? raw : { phase: 'loading', key: queryKey };
+
+  const load = useCallback(() => {
+    Promise.all([getTrain(trainId), getSchedule(trainId)])
+      .then(([train, schedule]) => {
+        if (origin === '' || destination === '' || date === '') {
+          setRaw({
+            phase: 'ready',
+            key: queryKey,
+            train,
+            schedule,
+            result: buildStubResult(train),
+          });
+          return null;
+        }
+        return getSearchResult(trainId, origin, destination, date).then((result) => {
+          setRaw({ phase: 'ready', key: queryKey, train, schedule, result });
+        });
+      })
+      .catch((error: unknown) => {
+        const message =
+          error instanceof ApiError
+            ? errorCopy(error.code)
+            : 'Something went wrong. Please try again.';
+        setRaw({ phase: 'error', key: queryKey, message });
+      });
+  }, [trainId, origin, destination, date, queryKey]);
 
   useEffect(() => {
-    void load();
+    load();
   }, [load]);
+
+  // Retry from the error UI (event handler — loading can be set synchronously).
+  const retry = () => {
+    setRaw({ phase: 'loading', key: queryKey });
+    void load();
+  };
 
   if (state.phase === 'loading') {
     return (
@@ -74,7 +93,7 @@ export function TrainDetails({ trainId }: { trainId: string }) {
         <Alert tone="danger" title="Could not load this train" role="alert">
           <p>{state.message}</p>
           <div className="mt-3 flex gap-2">
-            <Button variant="secondary" onClick={() => void load()}>
+            <Button variant="secondary" onClick={retry}>
               Try again
             </Button>
             <LinkButton href="/search" variant="secondary">
@@ -131,7 +150,7 @@ export function TrainDetails({ trainId }: { trainId: string }) {
           <CalendarDays aria-hidden="true" className="size-4" />
           {schedule.days.join(' · ')}
         </span>
-        <span className="text-neutral-400">
+        <span className="text-neutral-600">
           Valid {formatDate(schedule.activeFrom)} – {formatDate(schedule.activeTo)}
         </span>
       </p>
@@ -195,17 +214,19 @@ export function TrainDetails({ trainId }: { trainId: string }) {
                           <MapPin aria-hidden="true" className="mr-1 inline size-3.5" />
                           Arrives {formatTime(stop.arrivalTime)}
                           {stop.dayOffset > 0 && (
-                            <span className="ml-1 text-warning-600">
+                            <span className="ml-1 text-warning-700">
                               (+{stop.dayOffset} day)
                             </span>
                           )}
                         </p>
                       )}
                     </div>
-                    <p className="text-sm font-semibold text-neutral-800 tabular-nums">
-                      <Clock aria-hidden="true" className="mr-1 inline size-3.5 text-neutral-400" />
-                      Dep {formatTime(stop.departureTime)}
-                    </p>
+                    {(!isLast || stop.arrivalTime === undefined) && (
+                      <p className="text-sm font-semibold text-neutral-800 tabular-nums">
+                        <Clock aria-hidden="true" className="mr-1 inline size-3.5 text-neutral-400" />
+                        Dep {formatTime(stop.departureTime)}
+                      </p>
+                    )}
                   </div>
                 </li>
               );
