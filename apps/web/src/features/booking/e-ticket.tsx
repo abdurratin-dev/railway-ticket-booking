@@ -8,7 +8,7 @@ import { BOOKING_STEPS } from './booking-steps';
 import { CancelDialog } from './cancel-dialog';
 import { Stepper } from '@/components/ui/stepper';
 import { StatusPill } from '@/components/ui/status-pill';
-import { Alert, Badge, Card } from '@/components/ui/card';
+import { Alert, Badge } from '@/components/ui/card';
 import { Button, LinkButton } from '@/components/ui/button';
 import { useBookingFlow } from '@/lib/booking-flow';
 import { useToast } from '@/lib/providers/toast-provider';

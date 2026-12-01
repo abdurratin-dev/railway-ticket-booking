@@ -227,30 +227,22 @@ export function PassengerForm() {
             </Button>
           </div>
         </div>
-      </form>
 
-      {/* Mobile action bar (UX-3 §3.5) */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-neutral-200 bg-white p-3 lg:hidden">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
-          <p className="text-sm text-neutral-600">
-            Fare:{' '}
-            <span className="block text-base font-bold tabular-nums text-neutral-900">
-              {formatCurrency(fare.amount)}
-            </span>
-          </p>
-          {/* type=submit outside the form: trigger submit programmatically */}
-          <Button
-            type="button"
-            loading={submitting}
-            onClick={(event) => {
-              const form = event.currentTarget.form;
-              if (form !== null) form.requestSubmit();
-            }}
-          >
-            Continue
-          </Button>
+        {/* Mobile action bar (UX-3 §3.5) — inside the form so it submits */}
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-neutral-200 bg-white p-3 lg:hidden">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
+            <p className="text-sm text-neutral-600">
+              Fare:{' '}
+              <span className="block text-base font-bold tabular-nums text-neutral-900">
+                {formatCurrency(fare.amount)}
+              </span>
+            </p>
+            <Button type="submit" loading={submitting}>
+              Continue
+            </Button>
+          </div>
         </div>
-      </div>
+      </form>
     </div>
   );
 }

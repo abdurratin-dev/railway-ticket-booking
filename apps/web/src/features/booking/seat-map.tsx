@@ -78,9 +78,14 @@ export function SeatMap({
             const ref: SeatRef = { coachCode: active.coachCode, seat: seat.seat };
             const isSelected = selectedKeys.has(seatKey(ref));
             const isSelectable = seat.status === 'available';
-            const state = isSelected ? 'selected' : seat.status;
+            // A seat claimed after selection (AC-008 race) stays clickable so
+            // the traveller can drop it from the order.
+            const isInteractive = isSelectable || isSelected;
+            const justTaken = isSelected && !isSelectable;
             const description = isSelected
-              ? 'selected'
+              ? justTaken
+                ? 'selected — no longer available, deselect it'
+                : 'selected'
               : STATUS_LABEL[seat.status];
 
             return (
@@ -88,15 +93,17 @@ export function SeatMap({
                 <button
                   type="button"
                   aria-pressed={isSelected}
-                  aria-disabled={!isSelectable}
+                  aria-disabled={!isInteractive}
                   aria-label={`Seat ${seat.seat}, coach ${active.coachCode}, ${description}`}
                   onClick={() => {
-                    if (isSelectable) onToggle(ref);
+                    if (isInteractive) onToggle(ref);
                   }}
                   className={cn(
                     'flex size-11 items-center justify-center rounded-md border-2 text-sm font-semibold tabular-nums transition-colors duration-150 ease-rail',
-                    isSelected ? SELECTED_CLASSES : STATUS_CLASSES[seat.status],
-                    isSelectable
+                    isSelected
+                      ? cn(SELECTED_CLASSES, justTaken && 'border-danger-500 bg-danger-600')
+                      : STATUS_CLASSES[seat.status],
+                    isInteractive
                       ? 'cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600'
                       : 'cursor-not-allowed',
                   )}
