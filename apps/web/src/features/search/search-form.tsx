@@ -52,6 +52,11 @@ export function SearchForm({ initialValues, variant = 'hero', autoFocus }: Searc
   const showError = (field: keyof FormErrors): string | undefined =>
     touched[field] === true ? errors[field] : undefined;
 
+  // Computed once so exactOptionalPropertyTypes can narrow the spread below.
+  const originError = showError('origin');
+  const destinationError = showError('destination');
+  const dateError = showError('date');
+
   const revalidate = (next: Partial<SearchQueryInput>) => {
     const merged = { ...values, ...next };
     setErrors(validate(merged));
@@ -105,7 +110,7 @@ export function SearchForm({ initialValues, variant = 'hero', autoFocus }: Searc
               setTouched((t) => ({ ...t, origin: true }));
               revalidate({});
             }}
-            {...(showError('origin') !== undefined ? { error: showError('origin') } : {})}
+            {...(originError !== undefined ? { error: originError } : {})}
           >
             <option value="">Choose origin</option>
             {STATIONS.map((station) => (
@@ -146,7 +151,7 @@ export function SearchForm({ initialValues, variant = 'hero', autoFocus }: Searc
               setTouched((t) => ({ ...t, destination: true }));
               revalidate({});
             }}
-            {...(showError('destination') !== undefined ? { error: showError('destination') } : {})}
+            {...(destinationError !== undefined ? { error: destinationError } : {})}
           >
             <option value="">Choose destination</option>
             {STATIONS.map((station) => (
@@ -174,7 +179,7 @@ export function SearchForm({ initialValues, variant = 'hero', autoFocus }: Searc
               setTouched((t) => ({ ...t, date: true }));
               revalidate({});
             }}
-            {...(showError('date') !== undefined ? { error: showError('date') } : {})}
+            {...(dateError !== undefined ? { error: dateError } : {})}
             {...(autoFocus === true ? { autoFocus: true } : {})}
           />
         </div>
