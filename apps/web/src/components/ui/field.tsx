@@ -68,6 +68,11 @@ type TextFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'id'> & {
   hint?: string;
   /** Label hidden visually but kept for screen readers. */
   hideLabel?: boolean;
+  /**
+   * Interactive control overlaid inside the field's right edge (e.g. the
+   * password show/hide button). The input reserves room for it automatically.
+   */
+  trailing?: ReactNode;
 };
 
 export function TextField({
@@ -77,6 +82,7 @@ export function TextField({
   hideLabel = false,
   required,
   className,
+  trailing,
   ...input
 }: TextFieldProps) {
   const { id } = input;
@@ -90,18 +96,22 @@ export function TextField({
       {...(hideLabel ? { hideLabel: true } : {})}
     >
       {(describedBy) => (
-        <input
-          {...input}
-          required={required}
-          aria-invalid={error !== undefined || undefined}
-          aria-describedby={describedBy}
-          className={cn(
-            FIELD_BASE,
-            'min-h-11',
-            error !== undefined ? FIELD_STATE.error : FIELD_STATE.idle,
-            className,
-          )}
-        />
+        <div className="relative">
+          <input
+            {...input}
+            required={required}
+            aria-invalid={error !== undefined || undefined}
+            aria-describedby={describedBy}
+            className={cn(
+              FIELD_BASE,
+              'min-h-11',
+              error !== undefined ? FIELD_STATE.error : FIELD_STATE.idle,
+              trailing !== undefined && 'pr-11',
+              className,
+            )}
+          />
+          {trailing}
+        </div>
       )}
     </FieldShell>
   );

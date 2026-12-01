@@ -55,3 +55,21 @@ export function createStore<T>(options: StoreOptions<T>): Store<T> {
 export function useStore<T>(store: Store<T>): T {
   return useSyncExternalStore(store.subscribe, store.get, store.getServer);
 }
+
+function noopSubscribe(listener: () => void): () => void {
+  void listener;
+  return () => {};
+}
+
+const getHydrated = (): boolean => true;
+const getServerNotHydrated = (): boolean => false;
+
+/**
+ * `false` during server render/hydration, `true` on the client afterwards.
+ * Use it to avoid flashing client-only state (e.g. the account area briefly
+ * rendering "sign in required" for a signed-in user) before hydration —
+ * React swaps snapshots without a hydration mismatch, no setState in effects.
+ */
+export function useHydrated(): boolean {
+  return useSyncExternalStore(noopSubscribe, getHydrated, getServerNotHydrated);
+}
