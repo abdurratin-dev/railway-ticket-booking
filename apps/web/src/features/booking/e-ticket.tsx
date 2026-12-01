@@ -204,7 +204,7 @@ export function ETicket({ pnr }: { pnr: string }) {
 
         <div className="grid gap-6 pt-4 sm:grid-cols-[160px_1fr]">
           <div className="flex flex-col items-center gap-2">
-            <div className="rounded-md border border-neutral-200 bg-white p-2 print:border print:qr">
+            <div className="rounded-md border border-neutral-200 bg-white p-2 print:border-neutral-400">
               <QRCodeSVG
                 value={qrPayload}
                 size={144}
