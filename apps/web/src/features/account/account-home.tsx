@@ -78,7 +78,8 @@ function AccountHomeContent({ user }: { user: UserPublic }) {
             </div>
             <div className="flex items-center gap-2.5 text-neutral-600">
               <CalendarDays aria-hidden="true" className="size-4 shrink-0 text-neutral-500" />
-              <dd>Member since {formatDate(user.createdAt)}</dd>
+              {/* createdAt is RFC3339; formatDate takes the date-only part. */}
+              <dd>Member since {formatDate(user.createdAt.slice(0, 10))}</dd>
             </div>
           </dl>
         </Card>
