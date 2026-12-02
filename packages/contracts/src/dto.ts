@@ -41,6 +41,14 @@ export interface UserPublic {
   createdAt: string;
 }
 
+/** Account status (API-7 §7.3 — admin user view adds this to UserPublic). */
+export type UserStatus = 'active' | 'disabled';
+
+/** API-7 §7.3 admin user row: `UserPublic` + `status`. */
+export interface AdminUser extends UserPublic {
+  status: UserStatus;
+}
+
 /** API-3 `GET /stations`. */
 export interface Station {
   id: string;
@@ -56,13 +64,30 @@ export interface Coach {
   seatCount: number;
 }
 
-/** API-3 `GET /trains`. */
+/** API-3 TrainSummary — list row with per-coach seat counts. */
 export interface TrainSummary {
   id: string;
   number: string;
   name: string;
   trainType?: string;
   coaches: Coach[];
+}
+
+/** Full coach seat map — API-3 `GET /trains/{trainId}` detail coach. */
+export interface CoachSeatMap {
+  coachCode: string;
+  class?: string;
+  /** Seat codes in layout order (visual map pending Q-12). */
+  seats: string[];
+}
+
+/** API-3 `GET /trains/{trainId}` — full train incl. seat map. */
+export interface Train {
+  id: string;
+  number: string;
+  name: string;
+  trainType?: string;
+  coaches: CoachSeatMap[];
 }
 
 /** API-3 Schedule stop — `dayOffset` drives "+1 day" arrivals (EC-008). */

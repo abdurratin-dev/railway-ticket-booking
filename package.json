@@ -29,5 +29,9 @@
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.74.0",
     "concurrently": "^10.0.7"
+  },
+  "allowScripts": {
+    "mongodb-memory-server@11.4.0": true,
+    "esbuild@0.28.2": true
   }
 }
