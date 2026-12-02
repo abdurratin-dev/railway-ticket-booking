@@ -35,8 +35,8 @@ export const searchQuerySchema = z
 
 export type SearchQueryInput = z.infer<typeof searchQuerySchema>;
 
-/** POST /auth/login (API-2). */
-export const loginSchema = z.object({
+/** POST /auth/login (API-2). Strict: unknown fields rejected (API-1 §4). */
+export const loginSchema = z.strictObject({
   email: z
     .string()
     .trim()
@@ -50,7 +50,7 @@ export const loginSchema = z.object({
 export type LoginInput = z.infer<typeof loginSchema>;
 
 /** POST /auth/register (API-2) — password min 8 ⏳ policy, max 72 (bcrypt). */
-export const registerSchema = z.object({
+export const registerSchema = z.strictObject({
   name: z
     .string()
     .trim()

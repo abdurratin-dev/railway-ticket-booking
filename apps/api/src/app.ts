@@ -2,17 +2,26 @@ import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
 import { rateLimit } from 'express-rate-limit';
+import { API_PREFIX } from '@railway/contracts';
 import { corsOrigins } from './config/env';
 import { errorHandler, notFoundHandler } from './middleware/error-handler';
+import { requestLogger } from './middleware/request-logger';
 import { healthRouter } from './routes/health';
+import { createApiRouter } from './routes';
 
 /**
  * Builds the Express application without listening — used by both
  * src/index.ts (server) and tests (Supertest).
  *
- * Middleware order: security → CORS → body parsing → rate limit → routes → 404 → errors.
+ * Middleware order: security → CORS → request id/logs → body parsing →
+ * global rate limit → routes → 404 → errors.
  */
-export function buildApp(): express.Express {
+export interface BuildAppOptions {
+  /** Override the per-email login rate limit (tests); default from env. */
+  loginRateLimitMax?: number;
+}
+
+export function buildApp(options: BuildAppOptions = {}): express.Express {
   const app = express();
 
   app.disable('x-powered-by');
@@ -29,10 +38,14 @@ export function buildApp(): express.Express {
     }),
   );
 
+  // Request id + structured per-request logs (ARC-5 §5.5).
+  app.use(requestLogger);
+
   // Body size cap — value pending Q-39 (docs/01-requirements/08-edge-cases.md).
   app.use(express.json({ limit: '100kb' }));
 
-  // Generous global limit; endpoint-specific limits (auth/search) arrive with features (Q-24).
+  // Generous global limit; endpoint-specific limits (auth/search) are mounted
+  // with their routes (API-1 §7, ⏳ Q-24).
   app.use(
     rateLimit({
       windowMs: 15 * 60 * 1000,
@@ -43,9 +56,7 @@ export function buildApp(): express.Express {
   );
 
   app.use(healthRouter);
-
-  // Resource routes mount under the versioned prefix when Phase 1 starts:
-  //   app.use(API_PREFIX, routes)  — prefix provisional, decision D3 open.
+  app.use(API_PREFIX, createApiRouter({ loginRateLimitMax: options.loginRateLimitMax }));
   app.use(notFoundHandler);
   app.use(errorHandler);
 

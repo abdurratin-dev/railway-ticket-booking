@@ -14,18 +14,15 @@ export const requestLogger: RequestHandler = (req, res, next) => {
 
   res.on('finish', () => {
     const durationMs = Number(process.hrtime.bigint() - startedAt) / 1e6;
-    const level =
-      res.statusCode >= 500 ? 'error' : res.statusCode >= 400 ? 'warn' : 'info';
-    req.log?.log(
-      level,
-      {
-        method: req.method,
-        path: req.originalUrl,
-        status: res.statusCode,
-        durationMs: Math.round(durationMs * 100) / 100,
-      },
-      'request',
-    );
+    const payload = {
+      method: req.method,
+      path: req.originalUrl,
+      status: res.statusCode,
+      durationMs: Math.round(durationMs * 100) / 100,
+    };
+    if (res.statusCode >= 500) req.log?.error(payload, 'request');
+    else if (res.statusCode >= 400) req.log?.warn(payload, 'request');
+    else req.log?.info(payload, 'request');
   });
 
   next();

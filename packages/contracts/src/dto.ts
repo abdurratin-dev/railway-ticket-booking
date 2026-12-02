@@ -50,6 +50,23 @@ export interface UserPublic {
   createdAt: string;
 }
 
+/** API-2 `POST /auth/login` response (openapi TokenResponse). */
+export interface TokenResponse {
+  accessToken: string;
+  tokenType: 'Bearer';
+  /** Access-token lifetime in seconds. */
+  expiresIn: number;
+  refreshToken: string;
+  user: UserPublic;
+}
+
+/** API-2 `POST /auth/refresh` response (openapi RefreshResponse). */
+export interface RefreshResponse {
+  accessToken: string;
+  expiresIn: number;
+  refreshToken: string;
+}
+
 /** API-7 §7.3 admin user row: `UserPublic` + `status`. */
 export interface AdminUser extends UserPublic {
   status: UserStatus;
