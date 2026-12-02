@@ -1,6 +1,8 @@
 import type { ErrorRequestHandler, RequestHandler } from 'express';
 import { ZodError } from 'zod';
 import { ERROR_CODES } from '@railway/contracts';
+import { AppError } from '../lib/errors';
+import { logger } from '../lib/logger';
 
 /** JSON error envelope shared by every non-2xx response (AGENTS.md §6, docs/04-api). */
 interface ErrorBody {
@@ -21,11 +23,24 @@ export const notFoundHandler: RequestHandler = (req, res) => {
 
 /**
  * Central error mapper (docs/02-architecture/05-error-handling.md).
- * Zod errors → 400 with field details; everything else → generic 500.
- * Stack traces and internal messages are logged, never returned (AGENTS.md §5).
+ *
+ * - Typed `AppError`s (services/middleware) → their HTTP status + envelope.
+ * - Zod errors (validators) → 400 with field `details`.
+ * - Body-parser failures → 400.
+ * - Anything else → generic 500; the real error is logged, never returned
+ *   (AGENTS.md §5 — no stack traces or internals leak to clients).
  */
-export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
+export const errorHandler: ErrorRequestHandler = (error, req, res, _next) => {
   const err: unknown = error;
+  const log = req.log ?? logger;
+
+  if (err instanceof AppError) {
+    const body: ErrorBody = { error: { code: err.code, message: err.message } };
+    if (err.details !== undefined) body.error.details = err.details;
+    log.warn({ status: err.status, errorCode: err.code }, 'request rejected');
+    res.status(err.status).json(body);
+    return;
+  }
 
   if (err instanceof ZodError) {
     const body: ErrorBody = {
@@ -38,6 +53,7 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
         })),
       },
     };
+    log.warn({ status: 400, errorCode: ERROR_CODES.VALIDATION_ERROR }, 'request rejected');
     res.status(400).json(body);
     return;
   }
@@ -55,7 +71,7 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
     return;
   }
 
-  console.error('Unhandled error:', err);
+  log.error({ err }, 'unhandled error');
   const body: ErrorBody = {
     error: { code: ERROR_CODES.INTERNAL_ERROR, message: 'Something went wrong.' },
   };

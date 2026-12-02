@@ -8,7 +8,14 @@
  */
 
 /** Roles per API-2/API-1 §3 (role model ⏳ Q-02). */
-export type UserRole = 'customer' | 'staff' | 'admin';
+export const USER_ROLES = ['customer', 'staff', 'admin'] as const;
+
+export type UserRole = (typeof USER_ROLES)[number];
+
+/** Account status for admin user management (API-7 §7.3). */
+export const USER_STATUSES = ['active', 'disabled'] as const;
+
+export type UserStatus = (typeof USER_STATUSES)[number];
 
 /** Booking state machine (ARC-4 §4.1, ⏳ Q-04). */
 export type BookingStatus =
@@ -26,7 +33,9 @@ export type VerificationVerdict =
   'VALID' | 'INVALID' | 'CANCELLED' | 'NOT_CONFIRMED' | 'TRIP_MISMATCH';
 
 /** Schedule operating days (API-3 Schedule schema). */
-export type DayOfWeek = 'MON' | 'TUE' | 'WED' | 'THU' | 'FRI' | 'SAT' | 'SUN';
+export const DAYS_OF_WEEK = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'] as const;
+
+export type DayOfWeek = (typeof DAYS_OF_WEEK)[number];
 
 /* ------------------------------------------------------------------ */
 /* Users & catalog                                                     */
@@ -40,9 +49,6 @@ export interface UserPublic {
   role: UserRole;
   createdAt: string;
 }
-
-/** Account status (API-7 §7.3 — admin user view adds this to UserPublic). */
-export type UserStatus = 'active' | 'disabled';
 
 /** API-7 §7.3 admin user row: `UserPublic` + `status`. */
 export interface AdminUser extends UserPublic {
