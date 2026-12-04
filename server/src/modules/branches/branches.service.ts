@@ -1,16 +1,27 @@
-import { IBranch } from "./branches.interface.js"
-import { BranchesModel } from "./branches.model.js"
+import { IBranch } from "./branches.interface.js";
+import { BranchesModel } from "./branches.model.js";
 
-const BranchesServiceGet = () => {
-}
+const getBranches = async () => {
+  const branches = await BranchesModel.find();
+  return branches;
+};
 
-const BranchesServiceCreate = async (payload : IBranch) =>{
-    const branch = await BranchesModel.create(payload);
-    console.log(branch);
-    return branch;
-}
+const createBranch = async (payload: IBranch) => {
+  const branch = await BranchesModel.create(payload);
+  console.log(branch);
+  return branch;
+};
+
+const getBranchById = async (id: string) => {
+  const branch = await BranchesModel.findById(id);
+  if (!branch) {
+    throw new Error(`Branch with id ${id} not found.`);
+  }
+  return branch;
+};
 
 export const BranchesService = {
-    BranchesServiceGet,
-    BranchesServiceCreate,
-}
+  getBranches,
+  createBranch,
+  getBranchById
+};
