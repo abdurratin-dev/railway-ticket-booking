@@ -6,6 +6,7 @@ const BranchesServiceGet = () => {
 
 const BranchesServiceCreate = async (payload : IBranch) =>{
     const branch = await BranchesModel.create(payload);
+    console.log(branch);
     return branch;
 }
 
