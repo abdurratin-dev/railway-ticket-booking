@@ -1,6 +1,25 @@
 {
-  "dependencies": {
-    "mongodb": "^7.10.0",
-    "mongoose": "^9.13.2"
+  "name": "parcelpro",
+  "private": true,
+  "version": "0.1.0",
+  "description": "ParcelPro — Online Courier Management Platform for Bangla Express Courier Ltd.",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @parcelpro/shared build && pnpm -r --parallel dev",
+    "dev:web": "pnpm --filter @parcelpro/shared build && pnpm --filter @parcelpro/web dev",
+    "dev:server": "pnpm --filter @parcelpro/shared build && pnpm --filter @parcelpro/server dev",
+    "build": "pnpm -r build",
+    "build:web": "pnpm --filter @parcelpro/shared build && pnpm --filter @parcelpro/web build",
+    "build:server": "pnpm --filter @parcelpro/shared build && pnpm --filter @parcelpro/server build",
+    "type-check": "pnpm --filter @parcelpro/shared build && pnpm -r type-check",
+    "lint": "pnpm -r lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2"
   }
 }

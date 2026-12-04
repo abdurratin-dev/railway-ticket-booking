@@ -1,0 +1,6 @@
+{
+  "name": "@parcelpro/config",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared configuration (TypeScript) for ParcelPro workspaces"
+}
