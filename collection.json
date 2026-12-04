@@ -1,0 +1,120 @@
+{
+  "database": "ParcelPro",
+  "description": "Database collection design for Bangla Express Courier Ltd. online management platform",
+  "collections": [
+    {
+      "name": "users",
+      "description": "Stores all system users including customers, branch operators, and admins",
+      "fields": {
+        "_id": "ObjectId",
+        "name": "String (required)",
+        "email": "String (required, unique, indexed)",
+        "phone": "String (required, unique, indexed)",
+        "passwordHash": "String (required)",
+        "role": "String (enum: ['customer', 'operator', 'admin'], required, indexed)",
+        "branchId": "ObjectId (ref: branches, nullable, assigned only to operators)",
+        "profilePicture": "String (nullable)",
+        "status": "String (enum: ['active', 'suspended', 'inactive'], default: 'active', indexed)",
+        "createdAt": "DateTime",
+        "updatedAt": "DateTime"
+      }
+    },
+    {
+      "name": "branches",
+      "description": "Stores branch locations and details across Bangladesh divisions and districts",
+      "fields": {
+        "_id": "ObjectId",
+        "code": "String (required, unique, indexed, e.g., 'DHK-01')",
+        "name": "String (required)",
+        "division": "String (required, indexed)",
+        "district": "String (required, indexed)",
+        "address": "String (required)",
+        "isActive": "Boolean (default: true)",
+        "createdAt": "DateTime",
+        "updatedAt": "DateTime"
+      }
+    },
+    {
+      "name": "parcels",
+      "description": "Core collection storing all parcel booking, routing, and tracking details",
+      "fields": {
+        "_id": "ObjectId",
+        "trackingId": "String (required, unique, indexed, e.g., 'PRCL-2026-8X9Y2Z')",
+        "customerId": "ObjectId (ref: users, required, indexed)",
+        "originBranchId": "ObjectId (ref: branches, required, indexed)",
+        "destinationBranchId": "ObjectId (ref: branches, required, indexed)",
+        "sender": {
+          "name": "String (required)",
+          "phone": "String (required)"
+        },
+        "receiver": {
+          "name": "String (required)",
+          "phone": "String (required)",
+          "address": "String (required)"
+        },
+        "weightKg": "Number (required, e.g., 2.5)",
+        "description": "String (default: '')",
+        "paymentType": "String (enum: ['prepaid', 'cod'], required)",
+        "deliveryCharge": "Number (required)",
+        "codProductAmount": "Number (default: 0)",
+        "totalCodAmount": "Number (required, calculated as deliveryCharge + codProductAmount)",
+        "status": "String (enum: ['booked', 'received_at_origin', 'in_transit', 'out_for_delivery', 'delivered', 'failed', 'cancelled'], default: 'booked', indexed)",
+        "failureReason": "String (nullable, required only if status is 'failed')",
+        "isPaid": "Boolean (default: false)",
+        "createdAt": "DateTime",
+        "updatedAt": "DateTime"
+      }
+    },
+    {
+      "name": "parcel_histories",
+      "description": "Immutable log of every parcel movement. Records are NEVER updated or deleted once inserted.",
+      "fields": {
+        "_id": "ObjectId",
+        "parcelId": "ObjectId (ref: parcels, required, indexed)",
+        "trackingId": "String (required, indexed)",
+        "status": "String (required)",
+        "branchId": "ObjectId (ref: branches, required)",
+        "actorId": "ObjectId (ref: users, required)",
+        "actorRole": "String (required)",
+        "notes": "String (default: '', e.g., 'Receiver unavailable')",
+        "timestamp": "DateTime (required, indexed)"
+      }
+    },
+    {
+      "name": "payments",
+      "description": "Records all online gateway payments (SSLCommerz) and COD cash collections",
+      "fields": {
+        "_id": "ObjectId",
+        "parcelId": "ObjectId (ref: parcels, required, indexed)",
+        "trackingId": "String (required, indexed)",
+        "customerId": "ObjectId (ref: users, required)",
+        "amount": "Number (required)",
+        "paymentMethod": "String (enum: ['online_gateway', 'cod'], required)",
+        "gatewayName": "String (nullable, e.g., 'SSLCommerz')",
+        "gatewayTransactionId": "String (unique, sparse, indexed)",
+        "status": "String (enum: ['pending', 'success', 'failed', 'refunded'], default: 'pending', indexed)",
+        "collectedCash": "Number (default: 0, used to record actual cash collected for COD)",
+        "createdAt": "DateTime",
+        "updatedAt": "DateTime"
+      }
+    },
+    {
+      "name": "pricing_rules",
+      "description": "Dynamic delivery charge rules to avoid hardcoding and allow future updates",
+      "fields": {
+        "_id": "ObjectId",
+        "ruleName": "String (required, e.g., 'Dhaka to Dhaka Base')",
+        "condition": {
+          "originDivision": "String (nullable)",
+          "destinationDivision": "String (nullable)"
+        },
+        "baseWeightKg": "Number (required, default: 1)",
+        "baseCharge": "Number (required, e.g., 60 or 120)",
+        "extraKgCharge": "Number (required, e.g., 20)",
+        "isActive": "Boolean (default: true)",
+        "createdAt": "DateTime",
+        "updatedAt": "DateTime"
+      }
+    }
+  ]
+}
