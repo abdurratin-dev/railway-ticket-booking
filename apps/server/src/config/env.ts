@@ -12,6 +12,10 @@ export interface EnvConfig {
   mongoUri: string;
   /** Origins allowed by CORS. Empty = same-origin only. */
   corsOrigins: string[];
+  /** Better Auth session secret — required in production, optional in dev. */
+  authSecret: string | undefined;
+  /** Public origin Better Auth builds callbacks/cookies from (same-origin proxy). */
+  authBaseUrl: string | undefined;
 }
 
 const NODE_ENV_VALUES: readonly NodeEnv[] = ['development', 'production', 'test'];
@@ -73,11 +77,24 @@ function loadEnv(): EnvConfig {
     }
   }
 
+  // BETTER_AUTH_SECRET — required in production; dev may rely on Better Auth's
+  // generated fallback (sessions then reset on restart).
+  const authSecret = process.env.BETTER_AUTH_SECRET?.trim() || undefined;
+  if (nodeEnv === 'production' && authSecret === undefined) {
+    errors.push('BETTER_AUTH_SECRET is required in production (openssl rand -base64 32)');
+  }
+
+  // BETTER_AUTH_URL — optional; must be an absolute http(s) URL when set.
+  const authBaseUrl = process.env.BETTER_AUTH_URL?.trim() || undefined;
+  if (authBaseUrl !== undefined && !/^https?:\/\//.test(authBaseUrl)) {
+    errors.push(`BETTER_AUTH_URL must be an http(s):// URL, got "${authBaseUrl}"`);
+  }
+
   if (errors.length > 0) {
     throw new Error(`Invalid environment configuration:\n  - ${errors.join('\n  - ')}`);
   }
 
-  return { port, nodeEnv, mongoUri, corsOrigins };
+  return { port, nodeEnv, mongoUri, corsOrigins, authSecret, authBaseUrl };
 }
 
 export const env: EnvConfig = loadEnv();
